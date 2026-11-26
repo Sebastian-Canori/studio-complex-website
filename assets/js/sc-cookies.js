@@ -211,6 +211,14 @@
       aviso.style.cssText = "display:block;margin-top:10px;font-size:13px;line-height:1.45;color:#0b0e14;opacity:1";
       form.appendChild(aviso);
 
+      // Visible result of the signup, read aloud by screen readers.
+      var estado = document.createElement("p");
+      estado.className = "sc-newsletter-estado";
+      estado.setAttribute("role", "status");
+      estado.setAttribute("aria-live", "polite");
+      estado.style.cssText = "margin:10px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:#0b0e14";
+      form.insertBefore(estado, aviso);
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -219,6 +227,7 @@
         var original = texto ? texto.textContent : null;
 
         if (boton) boton.disabled = true;
+        estado.textContent = "";
 
         cargarRecaptcha()
           .then(function () {
@@ -228,18 +237,24 @@
             return fetch("assets/mail/newsletter-form.php", {
               method: "POST",
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: "email=" + encodeURIComponent(email.value) + "&recaptcha_token=" + encodeURIComponent(token),
+              body:
+                "email=" + encodeURIComponent(email.value) +
+                "&recaptcha_token=" + encodeURIComponent(token) +
+                "&pagina=" + encodeURIComponent(window.location.pathname),
             });
           })
           .then(function (res) {
             return res.json();
           })
           .then(function (data) {
-            if (texto) texto.textContent = data.status === "success" ? "¡Listo!" : "Reintentar";
-            if (data.status === "success") form.reset();
+            var ok = data.status === "success";
+            if (texto) texto.textContent = ok ? "¡Gracias!" : "Reintentar";
+            estado.textContent = data.message || (ok ? "¡Gracias por suscribirte a nuestro newsletter!" : "No pudimos suscribirte. Probá de nuevo.");
+            if (ok) form.reset();
           })
           .catch(function () {
             if (texto) texto.textContent = "Error, reintentá";
+            estado.textContent = "No pudimos suscribirte. Probá de nuevo en unos minutos.";
           })
           .finally(function () {
             if (boton) boton.disabled = false;

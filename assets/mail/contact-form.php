@@ -1,7 +1,7 @@
 <?php
 // Sends the site contact forms (#contact-form and #contact-form-2) via SMTP2GO and
 // files the contact in the CRM as a prospect (see crm-lead.php).
-require __DIR__ . '/smtp-mailer.php';
+require __DIR__ . '/mail-send.php';
 require __DIR__ . '/recaptcha-verify.php';
 require __DIR__ . '/crm-lead.php';
 
@@ -60,7 +60,7 @@ try {
           . "Motivo: {$subjectLabel}\n\n"
           . "Mensaje:\n{$message}";
 
-    sc_send_smtp_mail(
+    sc_send_mail(
         'hola@studiocomplex.com.ar',
         'Nueva consulta web - ' . $subjectLabel,
         $body,
