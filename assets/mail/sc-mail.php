@@ -4,22 +4,15 @@
 // sc_enviar_mail($to, $subject, $text, $opts) throws Exception when the mail could not be sent.
 //   $opts: 'reply_to', 'reply_name', 'html' (HTML version of the same mail), 'headers' (extra headers).
 //
-// Route:
-//   1. Text-only mails try SMTP2GO first (smtp-mailer.php, server only), as before.
-//   2. If SMTP2GO fails, or the mail has an HTML version (the mailer only sends plain text),
-//      it goes out through the hosting's own mail server with PHP mail(), from
-//      no-reply@studiocomplex.com.ar. The domain's SPF and DKIM (default._domainkey) cover it.
+// Route: every mail goes out through the hosting's own mail server with PHP mail(), from
+// no-reply@studiocomplex.com.ar. The domain's SPF and DKIM (default._domainkey) cover it.
 //
-// Why: on 26/11/2026 SMTP2GO started rejecting every mail ("550 that smtp username's account
-// is not allowed to send") and contacts only reached the CRM. With this fallback a problem in
-// SMTP2GO no longer leaves hola@ without the notice.
+// History: until 26/11/2026 text mails went through SMTP2GO (smtp-mailer.php). That day SMTP2GO
+// started rejecting every mail ("550 that smtp username's account is not allowed to send") and the
+// service was dropped (29/11/2026), so it is no longer tried. smtp-mailer.php is not loaded anymore.
 
 const SC_MAIL_FROM      = 'no-reply@studiocomplex.com.ar';
 const SC_MAIL_FROM_NAME = 'Studio Complex';
-
-if (is_file(__DIR__ . '/smtp-mailer.php')) {
-    require_once __DIR__ . '/smtp-mailer.php';
-}
 
 function sc_mail_linea($valor) {
     return trim(preg_replace('/[\r\n]+/', ' ', (string) $valor));
@@ -83,15 +76,6 @@ function sc_mail_local($to, $subject, $text, array $opts = []) {
 }
 
 function sc_enviar_mail($to, $subject, $text, array $opts = []) {
-    $html = (string) ($opts['html'] ?? '');
-    if ($html === '' && empty($opts['headers']) && function_exists('sc_send_smtp_mail')) {
-        try {
-            sc_send_smtp_mail($to, $subject, $text, $opts['reply_to'] ?? null, $opts['reply_name'] ?? null);
-            return 'smtp2go';
-        } catch (Throwable $e) {
-            error_log('sc-mail.php: SMTP2GO falló, se envía por el servidor local: ' . $e->getMessage());
-        }
-    }
     sc_mail_local($to, $subject, $text, $opts);
     return 'local';
 }
