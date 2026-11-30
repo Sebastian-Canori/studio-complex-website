@@ -43,6 +43,7 @@ Contacto: hola@studiocomplex.com.ar · WhatsApp +54 9 11 5336 2945 · https://st
 - [Cómo vender cursos online con acceso automático para el alumno](https://studiocomplex.com.ar/nota-vender-cursos-online-con-acceso-automatico.html): Que el alumno pague y entre al aula sin que nadie lo habilite es posible, y no hace falta una plataforma que te cobre por cada inscripto.
 - [Las ventas que se pierden después de mandar el presupuesto](https://studiocomplex.com.ar/nota-ventas-que-se-pierden-despues-del-presupuesto.html): El cliente pidió precio, se lo mandaste y no contestó más. Casi nunca es un no: es una venta que nadie volvió a buscar.
 - [WordPress o Webflow: cuándo conviene migrar](https://studiocomplex.com.ar/nota-wordpress-o-webflow-cuando-conviene-migrar.html): Ninguna de las dos es mejor en general. Lo que importa es cuánto trabajo de mantenimiento te genera hoy y qué necesita crecer mañana.
+- [WP Rocket: falla crítica bajo ataque, actualizá tu WordPress ya](https://studiocomplex.com.ar/nota-wp-rocket-falla-critica-bajo-ataque-actualiza-tu-wordpress-ya.html): Una vulnerabilidad de WP Rocket permite ejecutar código en el sitio sin iniciar sesión y ya se está explotando. Te contamos a quién afecta, cómo corregirlo y qué revisar después.
 ## Información
 
 - [Sobre Nosotros, tu Equipo Digital](https://studiocomplex.com.ar/sobre-nosotros.html): Somos el equipo detrás de tu presencia digital: desarrollo web, tiendas online, Ads y automatización con IA, todo coordinado por las mismas personas.
