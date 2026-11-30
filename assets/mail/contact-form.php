@@ -1,9 +1,12 @@
 <?php
-// Sends the site contact forms (#contact-form and #contact-form-2) via SMTP2GO and
-// files the contact in the CRM as a prospect (see crm-lead.php).
+// Sends the site contact forms (#contact-form and #contact-form-2) by mail to hola@ and files the
+// contact in the client panel as a query (Solicitudes web, see panel-solicitud.php). The panel passes it
+// on to the sales CRM by itself; only if the panel does not answer does it go straight to the CRM
+// (crm-lead.php), so the contact is never lost and never filed twice.
 require __DIR__ . '/sc-mail.php';
 require __DIR__ . '/recaptcha-verify.php';
 require __DIR__ . '/crm-lead.php';
+require __DIR__ . '/panel-solicitud.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -71,17 +74,28 @@ try {
     error_log('contact-form.php mail error: ' . $e->getMessage());
 }
 
-// The CRM is independent of the mail: if either one got the contact, it is not lost.
-$crmSent = sc_send_lead_to_crm(array_merge($attribution, [
-    'name'    => $name,
-    'email'   => $email,
-    'phone'   => $phone,
-    'subject' => $subjectLabel,
-    'message' => $message,
-    'website' => '',
-]));
+// Panel and CRM are independent of the mail: if any of them got the contact, it is not lost.
+$panelSent = sc_send_contact_to_panel([
+    'nombre'   => $name,
+    'email'    => $email,
+    'telefono' => $phone,
+    'motivo'   => $subjectLabel . ($message !== '' ? ': ' . $message : ''),
+    'pagina'   => $attribution['landing_page'],
+], $attribution);
 
-if ($mailSent || $crmSent) {
+$crmSent = false;
+if (!$panelSent) {
+    $crmSent = sc_send_lead_to_crm(array_merge($attribution, [
+        'name'    => $name,
+        'email'   => $email,
+        'phone'   => $phone,
+        'subject' => $subjectLabel,
+        'message' => $message,
+        'website' => '',
+    ]));
+}
+
+if ($mailSent || $panelSent || $crmSent) {
     respond('success', '¡Gracias! Te vamos a contactar a la brevedad.');
 }
 respond('error', 'No se pudo enviar el mensaje. Intentá nuevamente en unos minutos.');
