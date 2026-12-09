@@ -5,6 +5,76 @@
 
 NOTAS = [
 {
+"slug": "wp-rocket-falla-critica-bajo-ataque-actualiza-tu-wordpress-ya",
+"cat": "Novedades",
+"serv": ("servicio-desarrollo-web.html", "Desarrollo web"),
+"titulo": "WP Rocket: falla crítica bajo ataque, actualizá tu WordPress ya",
+"bajada": "Una vulnerabilidad de WP Rocket permite ejecutar código en el sitio sin iniciar sesión y ya se está explotando. Te contamos a quién afecta, cómo corregirlo y qué revisar después.",
+"min": 3,
+"portada": "wp-rocket-falla-critica-bajo-ataque-actualiza-tu-wordpress-ya",
+"fecha": ("2026-12-01", "1 dic 2026"),
+"cuerpo": """
+<p><strong>En corto:</strong> WP Rocket, uno de los plugins de caché más usados en WordPress, tuvo una falla crítica (CVE-2026-125812, puntaje 9,8 sobre 10) que permite a un atacante escribir y ejecutar código PHP en el sitio sin estar logueado. La corrección salió el 19 de noviembre en la versión 3.24.2, y desde el 25 de noviembre hay ataques activos. Si tu web usa WP Rocket, actualizalo hoy.</p>
+
+<h2>Qué pasó</h2>
+
+<p>Según el análisis de Patchstack, el problema está en cómo el plugin valida los datos que el navegador le envía para optimizar la carga de la página: no los controla con suficiente rigor. Eso abre la puerta a que alguien de afuera escriba archivos en el servidor y los ejecute.</p>
+
+<p>La falla no afecta a todos los sitios por igual. Solo se puede explotar si está activada al menos una de estas dos opciones de WP Rocket:</p>
+
+<ul>
+<li><strong>LazyLoad for CSS background images</strong> (carga diferida de imágenes de fondo).</li>
+<li><strong>Host Fonts Locally</strong> (alojar las tipografías en tu propio servidor).</li>
+</ul>
+
+<p>Las dos vienen desactivadas de fábrica, pero muchas webs las prenden para ganar velocidad. Por eso conviene revisarlo aunque no recuerdes haberlas tocado.</p>
+
+<h2>Por qué es urgente</h2>
+
+<p>Patchstack detectó el primer intento de explotación el 25 de noviembre de 2026 y, solo el 26 de noviembre, bloqueó decenas de miles de intentos automatizados. Son ataques masivos: no buscan una web en particular, prueban con todas las que encuentran.</p>
+
+<blockquote>"La actualización frena los ataques nuevos, pero no elimina los archivos que un atacante ya haya dejado." (Patchstack)</blockquote>
+
+<p>Es decir: actualizar es el primer paso, no el único.</p>
+
+<h2>Qué hacer ahora</h2>
+
+<ul>
+<li><strong>Actualizá WP Rocket a la última versión.</strong> La corrección llegó en la 3.24.2 y el changelog oficial ya muestra la 3.24.3 (26 de noviembre). Instalá la más reciente disponible.</li>
+<li><strong>Hacé un backup antes de actualizar</strong>, sobre todo si tu tienda o sitio tiene varios plugins conviviendo.</li>
+<li><strong>Si no podés actualizar en el momento</strong>, desactivá las dos opciones mencionadas (LazyLoad para imágenes de fondo y Host Fonts Locally) hasta poder hacerlo.</li>
+<li><strong>Revisá si hay archivos PHP que no deberían estar</strong>, en especial en las carpetas wp-content/wp-rocket-config/, wp-content/uploads/ o directamente en wp-content/. Patchstack menciona, por ejemplo, archivos con nombres del tipo wp-media-*.php.</li>
+<li><strong>Mirá los registros del servidor</strong> en busca de pedidos POST a /wp-admin/admin-ajax.php con la acción rocket_beacon, y de conexiones salientes a servidores desconocidos.</li>
+<li><strong>Si encontrás algo raro</strong>, cambiá las contraseñas de administrador, de la base de datos y del hosting, y pedí una limpieza profesional antes de seguir vendiendo.</li>
+</ul>
+
+<h2>Lo que esto deja como aprendizaje</h2>
+
+<p>Los plugins de rendimiento tocan partes sensibles del sitio: archivos, caché y recursos que se cargan en cada visita. Por eso, cuando sale una actualización de seguridad, la diferencia entre aplicarla el mismo día o dos semanas después puede ser la diferencia entre un susto y una web comprometida.</p>
+
+<p>Algunas costumbres que ayudan:</p>
+
+<ul>
+<li>Tener las actualizaciones de seguridad bajo control, no "cuando haya tiempo".</li>
+<li>Activar solo las funciones de optimización que realmente necesitás.</li>
+<li>Contar con backups automáticos fuera del servidor.</li>
+<li>Revisar cada tanto qué plugins siguen en uso y cuáles se pueden quitar.</li>
+</ul>
+
+<h2>Cómo te ayudamos</h2>
+
+<p>En Studio Complex trabajamos con WordPress y WooCommerce todos los días. Si tu sitio usa WP Rocket y no sabés en qué versión está, podemos revisarlo, actualizarlo con backup previo y chequear que no haya archivos extraños. También podemos dejar armada una rutina de mantenimiento para que la próxima actualización crítica no te agarre desprevenido.</p>
+
+<h2>Fuentes</h2>
+
+<ul>
+<li><a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/" target="_blank" rel="noopener">Patchstack: Critical WP Rocket RCE (CVE-2026-125812) under active attack</a></li>
+<li><a href="https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability" target="_blank" rel="noopener">Patchstack Database: WP Rocket &lt; 3.24.2 Remote Code Execution</a></li>
+<li><a href="https://wp-rocket.me/changelog/" target="_blank" rel="noopener">WP Rocket: changelog oficial</a></li>
+</ul>
+"""
+},
+{
 "slug": "actualizar-woocommerce-11-3-1",
 "cat": "Novedades",
 "serv": ("servicio-woocommerce.html", "WooCommerce"),
