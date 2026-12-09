@@ -5,6 +5,115 @@
 
 NOTAS = [
 {
+"slug": "como-preparar-tu-tienda-online-para-que-la-ia-la-entienda-y-la-elija",
+"cat": "Novedades",
+"serv": ("servicio-desarrollo-web.html", "Desarrollo web"),
+"titulo": "Cómo preparar tu tienda online para que la IA la entienda y la elija",
+"bajada": "Los asistentes de IA ya buscan, comparan y hasta compran por tus clientes. Qué revisar en tu tienda online para que te recomienden a vos y no a la competencia.",
+"min": 4,
+"portada": "como-preparar-tu-tienda-online-para-que-la-ia-la-entienda-y-la-elija",
+"fecha": ("2026-12-09", "9 dic 2026"),
+"cuerpo": """
+<p>Un cliente abre ChatGPT y escribe: "Necesito zapatillas de running talle 42, que lleguen esta semana a Quilmes". La IA busca, compara precios, revisa envíos y le arma una lista corta. Tu tienda tenía el mejor precio y stock. No apareció.</p>
+
+<p>No es un escenario de ciencia ficción. Los asistentes de inteligencia artificial ya se usan para buscar productos, y en algunas plataformas de afuera ya pueden completar la compra entera sin que la persona entre a la tienda. En Argentina todavía no llegó esa parte, pero la búsqueda con IA ya está acá, y la dirección es clara.</p>
+
+<p>En esta nota te contamos qué cambia y qué conviene revisar hoy en tu tienda.</p>
+
+<h2>Índice</h2>
+
+<ul>
+<li>Una persona compra por emoción, la IA compra por datos</li>
+<li>Fichas de producto completas</li>
+<li>Precios, stock y envío a la vista</li>
+<li>Una web rápida y ordenada</li>
+<li>Datos estructurados: hablarle a la máquina en su idioma</li>
+<li>Lo que no cambia: la confianza</li>
+<li>Por dónde empezar</li>
+</ul>
+
+<h2>Una persona compra por emoción, la IA compra por datos</h2>
+
+<p>Cuando una persona entra a tu tienda, la convencen las fotos, el diseño, cómo le contás el producto. Un asistente de IA no se emociona: lee. Busca respuestas concretas a lo que el cliente le pidió y elige las tiendas donde esas respuestas están claras.</p>
+
+<p>Si tu ficha de producto dice "Zapatilla urbana, consultanos por talles", para la IA esa información no existe. Va a recomendar la tienda que sí dice qué talles hay, cuánto cuesta y cuándo llega.</p>
+
+<p>La buena noticia: casi todo lo que necesita la IA es lo mismo que siempre te pidió Google. No hay que reinventar la tienda, hay que ordenarla.</p>
+
+<h2>Fichas de producto completas</h2>
+
+<p>Es el punto más importante y el más descuidado. Revisá que cada producto tenga:</p>
+
+<ul>
+<li><strong>Un nombre descriptivo.</strong> "Remera algodón peinado manga corta negra" y no "Modelo Luna".</li>
+<li><strong>Una descripción propia,</strong> no la copiada del proveedor. Qué es, para quién sirve, de qué está hecho, cómo se cuida.</li>
+<li><strong>Medidas, talles y variantes</strong> escritos en texto, no solo en una imagen de tabla.</li>
+<li><strong>Materiales y especificaciones</strong> que un cliente podría preguntar.</li>
+<li><strong>Fotos con texto alternativo</strong> que describa el producto.</li>
+</ul>
+
+<p>Una prueba simple: si alguien leyera solo el texto de tu ficha, sin ver las fotos, ¿podría decidir la compra? Si la respuesta es no, a la IA le pasa lo mismo.</p>
+
+<h2>Precios, stock y envío a la vista</h2>
+
+<p>Las preguntas que más se le hacen a un asistente son de plata y de tiempo: cuánto sale, si hay, cuándo llega. Si esas respuestas están escondidas, perdés.</p>
+
+<ul>
+<li><strong>Precio visible</strong> en cada producto, sin "consultar precio".</li>
+<li><strong>Stock real y actualizado.</strong> Recomendar un producto agotado es un error que nadie quiere repetir.</li>
+<li><strong>Política de envíos clara:</strong> zonas, costos, plazos. En una página propia y resumida en cada producto.</li>
+<li><strong>Cambios y devoluciones</strong> explicados en lenguaje simple.</li>
+<li><strong>Medios de pago y cuotas</strong> escritos, no solo en un banner.</li>
+</ul>
+
+<h2>Una web rápida y ordenada</h2>
+
+<p>Una tienda lenta o desordenada le cuesta a todos: a las personas, a Google y a la IA. Conviene revisar:</p>
+
+<ul>
+<li>Que cargue rápido en el celular.</li>
+<li>Que las categorías tengan nombres claros y una estructura lógica.</li>
+<li>Que no haya productos duplicados ni páginas viejas sin contenido.</li>
+<li>Que cada categoría tenga un texto breve que explique qué se encuentra ahí.</li>
+</ul>
+
+<h2>Datos estructurados: hablarle a la máquina en su idioma</h2>
+
+<p>Los datos estructurados son un código invisible para el visitante que le dice a los buscadores, de forma ordenada, "esto es un producto, este es su precio, este es su stock, esta es su reseña". Plataformas como Tiendanube, Shopify o WooCommerce traen una parte de esto resuelto, pero muchas veces queda incompleto o con errores.</p>
+
+<p>Revisarlo es trabajo técnico, pero de una sola vez, y hace que tu información se lea sin ambigüedades.</p>
+
+<h2>Lo que no cambia: la confianza</h2>
+
+<p>La IA elige con datos, pero la persona que recibe la recomendación todavía decide si confía. Por eso siguen importando:</p>
+
+<ul>
+<li>Reseñas reales de clientes.</li>
+<li>Datos de contacto visibles y un WhatsApp que conteste.</li>
+<li>Una página de "quiénes somos" con información concreta.</li>
+<li>Una marca coherente en la web y en redes.</li>
+</ul>
+
+<h2>Por dónde empezar</h2>
+
+<p>No hace falta hacer todo junto. Un orden práctico:</p>
+
+<ul>
+<li><strong>Primero:</strong> elegí tus 10 productos más vendidos y completá sus fichas a fondo.</li>
+<li><strong>Segundo:</strong> escribí o actualizá la página de envíos, cambios y medios de pago.</li>
+<li><strong>Tercero:</strong> revisá la velocidad de la tienda en el celular.</li>
+<li><strong>Cuarto:</strong> pedí una revisión técnica de datos estructurados.</li>
+<li><strong>Después:</strong> repetí con el resto del catálogo de a poco.</li>
+</ul>
+
+<p>La IA no va a reemplazar a tu tienda: va a decidir si la muestra o no. Y esa decisión se gana con orden, no con presupuesto.</p>
+
+<h2>¿Querés saber cómo ve tu tienda un buscador o una IA?</h2>
+
+<p>En Studio Complex revisamos tiendas en Tiendanube, Shopify y WooCommerce y te decimos qué ajustar primero. <a href="https://studiocomplex.com.ar" target="_blank" rel="noopener">Escribinos</a> y lo vemos juntos.</p>
+"""
+},
+{
 "slug": "actualizar-woocommerce-11-3-1",
 "cat": "Novedades",
 "serv": ("servicio-woocommerce.html", "WooCommerce"),
