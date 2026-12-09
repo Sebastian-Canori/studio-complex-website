@@ -5,6 +5,107 @@
 
 NOTAS = [
 {
+"slug": "por-que-tus-anuncios-traen-clics-y-no-clientes-y-como-arreglarlo",
+"cat": "Novedades",
+"serv": ("servicio-desarrollo-web.html", "Desarrollo web"),
+"titulo": "Por qué tus anuncios traen clics y no clientes (y cómo arreglarlo)",
+"bajada": "Pagás clics baratos pero no llegan ventas. Las causas más comunes están en el objetivo de la campaña y en la página de destino. Qué revisar paso a paso.",
+"min": 4,
+"portada": "por-que-tus-anuncios-traen-clics-y-no-clientes-y-como-arreglarlo",
+"fecha": ("2026-12-09", "9 dic 2026"),
+"cuerpo": """
+<p>El reporte de la campaña se ve bárbaro: el clic sale más barato que nunca, las visitas subieron, el gráfico va para arriba. Llega fin de mes y no hay ventas. Ni una consulta seria.</p>
+
+<p>Es una de las situaciones más frustrantes para el dueño de una pyme que invierte en publicidad, y pasa en Meta, en Google y ahora también en los nuevos anuncios dentro de asistentes de IA como ChatGPT. La plataforma cambia, el problema es siempre el mismo.</p>
+
+<p>En esta nota repasamos las causas más comunes y cómo corregirlas.</p>
+
+<h2>Índice</h2>
+
+<ul>
+<li>El clic barato engaña</li>
+<li>Pedile a la plataforma lo que realmente querés</li>
+<li>Público amplio, mensaje preciso</li>
+<li>La página de destino hace el trabajo pesado</li>
+<li>Cuidado con las mejoras automáticas</li>
+<li>Cómo medir si funciona</li>
+<li>Checklist rápido</li>
+</ul>
+
+<h2>El clic barato engaña</h2>
+
+<p>Un clic barato no es una buena noticia por sí sola. Muchas veces significa que el anuncio le llega a gente que toca por curiosidad, por error o porque el aviso promete algo que no es lo que vendés.</p>
+
+<p>La métrica que importa no es cuánto cuesta el clic, sino <strong>cuánto cuesta conseguir un cliente</strong>. Un clic de $50 que trae una venta vale más que diez clics de $10 que no traen nada.</p>
+
+<h2>Pedile a la plataforma lo que realmente querés</h2>
+
+<p>Las plataformas de anuncios hacen exactamente lo que les pedís. Si el objetivo de la campaña es "tráfico" o "clics", el algoritmo busca a las personas que más tocan anuncios, que casi nunca son las que más compran.</p>
+
+<p>Si lo que querés son ventas, consultas por WhatsApp o formularios completos, la campaña tiene que estar configurada con ese objetivo. Y para eso hace falta que la medición esté bien instalada: que la plataforma sepa cuándo alguien compró o consultó.</p>
+
+<h2>Público amplio, mensaje preciso</h2>
+
+<p>Un error frecuente es achicar demasiado el público con filtros: edad, intereses, zona, todo junto. El resultado es que el anuncio casi no se muestra o se vuelve carísimo.</p>
+
+<p>Hoy los algoritmos funcionan mejor con públicos más amplios, siempre que el <strong>mensaje</strong> sea preciso. Es el texto y la imagen del anuncio lo que filtra: si decís claramente qué vendés, para quién y desde qué precio, el curioso no toca y el interesado sí.</p>
+
+<h2>La página de destino hace el trabajo pesado</h2>
+
+<p>Este es el punto donde más plata se pierde. El anuncio consigue que alguien toque. Lo que pasa después depende de la página a la que llega.</p>
+
+<p>Hay que tener en cuenta que el tráfico que viene de un anuncio es frío: esa persona no te conoce, no te estaba buscando y tiene la atención de unos pocos segundos. Si aterriza en una página lenta, confusa o genérica, se va.</p>
+
+<p>Una buena página de destino:</p>
+
+<ul>
+<li><strong>Carga rápido en el celular.</strong> Es la primera condición.</li>
+<li><strong>Continúa lo que prometió el anuncio.</strong> Si el aviso hablaba de un producto, la página muestra ese producto, no la portada de la tienda.</li>
+<li><strong>Tiene un solo objetivo claro:</strong> comprar, escribir por WhatsApp o completar un formulario. No diez botones distintos.</li>
+<li><strong>Responde las dudas antes de que aparezcan:</strong> precio o "desde", plazos, formas de pago, garantías.</li>
+<li><strong>Muestra pruebas de confianza:</strong> reseñas, casos, datos de contacto reales.</li>
+</ul>
+
+<p>Muchas veces, mejorar la página rinde más que subir el presupuesto del anuncio.</p>
+
+<h2>Cuidado con las mejoras automáticas</h2>
+
+<p>Varias plataformas ofrecen opciones que "optimizan" tus anuncios solas: cambian el texto, recortan la imagen, agregan música o prueban variantes. Pueden ayudar, pero también pueden publicar con tu marca un mensaje que vos no escribiste.</p>
+
+<p>Si estás probando una campaña nueva, conviene revisar qué opciones automáticas están activas y mirar seguido cómo se ven los anuncios que efectivamente salen.</p>
+
+<h2>Cómo medir si funciona</h2>
+
+<p>Para saber si los anuncios traen clientes y no solo visitas, hacen falta tres cosas:</p>
+
+<ul>
+<li><strong>Medición instalada:</strong> píxel o etiqueta de conversión en la web, o registro de consultas de WhatsApp.</li>
+<li><strong>Seguimiento de cada consulta:</strong> de qué anuncio vino, si respondiste, si pidió presupuesto, si compró.</li>
+<li><strong>Un número para decidir:</strong> costo por consulta real o costo por venta, no costo por clic.</li>
+</ul>
+
+<p>Con eso, cada semana podés ver qué anuncio trae clientes y cuál solo curiosos, y mover la plata en consecuencia.</p>
+
+<h2>Checklist rápido</h2>
+
+<ul>
+<li>El objetivo de la campaña es venta o consulta, no clics.</li>
+<li>La medición de conversiones está instalada y probada.</li>
+<li>El anuncio dice claramente qué vendés y para quién.</li>
+<li>La página de destino carga rápido en el celular.</li>
+<li>La página continúa lo que prometió el anuncio y tiene un solo botón principal.</li>
+<li>Las opciones automáticas de la plataforma están revisadas.</li>
+<li>Cada consulta queda registrada con el anuncio de origen.</li>
+</ul>
+
+<p>El anuncio trae a la persona. La web es la que cierra.</p>
+
+<h2>¿Tus anuncios traen visitas pero no ventas?</h2>
+
+<p>En Studio Complex armamos páginas de destino pensadas para convertir y revisamos la medición de tus campañas. <a href="https://studiocomplex.com.ar" target="_blank" rel="noopener">Escribinos</a> y vemos dónde se está perdiendo la plata.</p>
+"""
+},
+{
 "slug": "actualizar-woocommerce-11-3-1",
 "cat": "Novedades",
 "serv": ("servicio-woocommerce.html", "WooCommerce"),
