@@ -5,6 +5,66 @@
 
 NOTAS = [
 {
+"slug": "anuncios-en-vivo-de-meta-como-usar-tu-vivo-como-anuncio",
+"cat": "Novedades",
+"serv": ("servicio-tiendas-online.html", "Tiendas online"),
+"titulo": "Anuncios en vivo de Meta: cómo usar tu vivo como anuncio",
+"bajada": "Meta permite convertir un vivo en anuncio y mostrarlo a gente nueva mientras estás al aire. Cómo aprovecharlo en una pyme y qué preparar en tu tienda.",
+"min": 2,
+"portada": "anuncios-en-vivo-de-meta-como-usar-tu-vivo-como-anuncio",
+"fecha": ("2026-12-15", "15 dic 2026"),
+"cuerpo": """
+<p>Imaginá una tienda de ropa de Flores que se prepara toda la semana para el vivo: percheros armados, buena luz, guion. Se conectan 14 personas, tres son de la familia. Es el miedo más común de las pymes con las ventas en vivo: hablarle a una sala vacía.</p>
+
+<h2>El problema: el vivo solo lo ve quien ya te sigue</h2>
+
+<p>Un vivo orgánico llega sobre todo a tus seguidores actuales. Si tu cuenta es chica, la audiencia del vivo también.</p>
+
+<p>En 2026 Meta presentó los anuncios de video en vivo (Live Video Ads) para Facebook e Instagram, que permiten mostrar una transmisión en curso como anuncio a gente que no te sigue. Fuentes: <a href="https://www.mediapost.com/publications/article/418022/" target="_blank" rel="noopener">MediaPost</a> y <a href="https://chainstoreage.com/meta-enables-brands-run-live-shopping-streams-facebook-ads" target="_blank" rel="noopener">Chain Store Age</a>.</p>
+
+<h2>Vivo común o vivo como anuncio</h2>
+
+<ul>
+<li><strong>Quién lo ve:</strong> el vivo orgánico, tus seguidores. El vivo como anuncio, tus seguidores y gente nueva.</li>
+<li><strong>Dónde aparece:</strong> el orgánico, en tu perfil y en las notificaciones. El anuncio, en el inicio, en historias y en reels.</li>
+<li><strong>Botón a la tienda:</strong> en el orgánico no siempre. En el anuncio sí, y lleva directo a comprar.</li>
+<li><strong>Pieza extra a producir:</strong> ninguna en los dos casos. El vivo ya es el anuncio.</li>
+<li><strong>Costo:</strong> el orgánico es gratis. El anuncio usa presupuesto de pauta.</li>
+</ul>
+
+<h2>La solución: dos cosas para hacerlo bien</h2>
+
+<ul>
+<li><strong>Programalo con anticipación.</strong> Dejá el anuncio armado unas horas antes para que esté aprobado cuando arrancás.</li>
+<li><strong>Mandá el botón a una página donde se pueda comprar sin vueltas.</strong> Si la gente llega desde el vivo a una tienda lenta o con un checkout largo, la oportunidad se pierde. Ahí una [tienda online bien armada](servicio-tiendas-online.html) hace la diferencia.</li>
+</ul>
+
+<p>Si todavía no elegiste plataforma, mirá [Tiendanube, Shopify o WooCommerce: cuál conviene](nota-tiendanube-shopify-o-woocommerce.html). Y si vas a sumar pauta, conocé cómo trabajamos las [campañas de anuncios](servicio-campanas-ads.html).</p>
+
+<h2>Un caso típico</h2>
+
+<p>Una marca que ya hace vivos, pero siempre con la misma audiencia, arma el anuncio del vivo con un presupuesto chico, segmentado por zona e intereses. El vivo arranca con gente nueva en la sala, y el botón lleva a la categoría de productos que se muestran ese día, no a la home.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Necesito una cuenta grande para usarlo?</strong></p>
+
+<p>No. Justamente sirve más cuando tu audiencia propia es chica.</p>
+
+<p><strong>¿Tengo que grabar un video aparte para el anuncio?</strong></p>
+
+<p>No. El contenido del anuncio es el vivo mismo.</p>
+
+<p><strong>¿A dónde tiene que llevar el botón?</strong></p>
+
+<p>A la página de los productos que mostrás en el vivo, con compra directa, no a la home.</p>
+
+<h2>¿Tu tienda está lista para recibir ese tráfico?</h2>
+
+<p>En Studio Complex armamos tiendas pensadas para que la persona que llega desde un anuncio compre sin vueltas. [Mirá cómo trabajamos las tiendas online](servicio-tiendas-online.html).</p>
+"""
+},
+{
 "slug": "wp-rocket-falla-critica-bajo-ataque-actualiza-tu-wordpress-ya",
 "cat": "Novedades",
 "serv": ("servicio-desarrollo-web.html", "Desarrollo web"),
