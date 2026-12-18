@@ -295,6 +295,18 @@ $lines = [
 ];
 $msg = implode("\n", $lines);
 
+// WhatsApp al celular de Chiqui con CallMeBot (gratis, solo a su propio número). Clave en config.php, nunca en el repo.
+if (!empty($cfg['callmebot_phone']) && !empty($cfg['callmebot_apikey'])) {
+    $waMsg = $msg . "\n\n" . mb_substr($transcript, -1500);
+    $ch = curl_init('https://api.callmebot.com/whatsapp.php?' . http_build_query([
+        'phone' => $cfg['callmebot_phone'], 'text' => mb_substr($waMsg, 0, 3500), 'apikey' => $cfg['callmebot_apikey'],
+    ]));
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
+    curl_exec($ch);
+    $waCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($waCode !== 200) error_log('api/chat.php: CallMeBot no mandó el aviso (HTTP ' . $waCode . ')');
+}
 if (!empty($cfg['telegram_bot_token']) && !empty($cfg['telegram_chat_id'])) {
     $ch = curl_init('https://api.telegram.org/bot' . $cfg['telegram_bot_token'] . '/sendMessage');
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,

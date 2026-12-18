@@ -24,6 +24,8 @@ return [
     'allowed_origins' => ['https://studiocomplex.com.ar', 'https://www.studiocomplex.com.ar'],
     'notify_email' => 'hola@studiocomplex.com.ar',
     'mail_from' => 'no-reply@studiocomplex.com.ar',
+    'callmebot_phone' => '+5491153362945',  // aviso por WhatsApp al celu de Chiqui (CallMeBot)
+    'callmebot_apikey' => '',               // la manda el bot de CallMeBot al activarlo; nunca en el repo
     'telegram_bot_token' => '',             // opcional
     'telegram_chat_id' => '',
 ];
