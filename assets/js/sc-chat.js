@@ -1,217 +1,40 @@
 /* =========================================================================
-   Complex — asistente flotante de Studio Complex
-   Sin dependencias, sin backend: el sitio esta en GitHub Pages (hosting
-   estatico), asi que el bot es guiado — responde con lo que realmente dice
-   el sitio y deriva a WhatsApp cuando hace falta una persona.
-   La conversacion se guarda en sessionStorage para que no se reinicie al
-   cambiar de pagina.
+   Complex — asistente con IA de Studio Complex
+   El widget es el mismo de siempre (mismo diseño, sc-chat.css), pero ahora
+   responde una IA entrenada con el contenido del sitio: el backend es
+   api/chat.php en el mismo hosting (ver docs/asistente-ia.md). Califica al
+   visitante, guarda el lead en el panel y deriva a WhatsApp cuando hace
+   falta una persona.
+
+   Sin dependencias. La conversacion se guarda en sessionStorage para que no
+   se reinicie al cambiar de pagina. Con ?chat=demo en la URL corre con un
+   guion local, sin IA (sirve para revisar el diseño).
    ========================================================================= */
 (function () {
   "use strict";
 
-  var WA_NUMBER = "5491153362945";
-  var STORE_KEY = "sc-chat-v1";
+  if (window.__scChatLoaded) return;
+  window.__scChatLoaded = true;
 
-  /* --- Contenido: todo sale de lo que ya dice el sitio ------------------ */
-  var NODES = {
-    inicio: {
-      say: [
-        "Hola 👋 Soy el asistente de Studio Complex.",
-        "Contame qué estás necesitando y te oriento. Si preferís hablar con una persona, te paso el contacto directo.",
-      ],
-      chips: [
-        { label: "Necesito una web", go: "web" },
-        { label: "Quiero vender online", go: "tienda" },
-        { label: "Quiero más consultas", go: "ads" },
-        { label: "Automatizar el seguimiento", go: "automatizacion" },
-        { label: "Hablar con una persona", go: "humano" },
-      ],
-    },
-
-    web: {
-      say: [
-        "Desarrollamos el sitio a medida, no sobre una plantilla genérica: trabajamos sobre tu identidad de marca.",
-        "Incluye la estructura pensada para convertir, el SEO técnico de base y la capacitación para que lo puedas editar vos.",
-      ],
-      chips: [
-        { label: "¿Cuánto tarda?", go: "plazos" },
-        { label: "¿Cuánto cuesta?", go: "precios" },
-        { label: "¿Cómo trabajan?", go: "proceso" },
-        { label: "Quiero cotizar", go: "humano" },
-      ],
-    },
-
-    tienda: {
-      say: [
-        "Armamos tiendas sobre <b>Tiendanube</b>, <b>Shopify</b> y <b>WooCommerce</b>, con los cobros de <b>Mercado Pago</b> integrados.",
-        "Si ya tenés una tienda andando, también la tomamos para rediseñarla o migrarla sin perder el catálogo.",
-      ],
-      chips: [
-        { label: "¿Cuánto tarda?", go: "plazos" },
-        { label: "¿Cuánto cuesta?", go: "precios" },
-        { label: "¿Migran una tienda?", go: "migracion" },
-        { label: "Quiero cotizar", go: "humano" },
-      ],
-    },
-
-    ads: {
-      say: [
-        "Gestionamos campañas de Google Ads y Meta Ads: armado de la cuenta, medición, y reportes con los números que importan.",
-        "Antes de pautar revisamos que el sitio esté listo para recibir ese tráfico — pagar clics hacia una página que no convierte es tirar plata.",
-      ],
-      chips: [
-        { label: "¿Cómo se mide?", go: "medicion" },
-        { label: "¿Cuánto cuesta?", go: "precios" },
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    automatizacion: {
-      say: [
-        "Automatizamos el seguimiento comercial con <b>n8n</b> y <b>Make</b>: cada consulta queda registrada, se responde sola cuando corresponde, y llega al equipo con el contexto.",
-        "El criterio es simple: IA donde ahorra tiempo, criterio humano donde hace falta.",
-      ],
-      chips: [
-        { label: "¿Con qué se integra?", go: "integraciones" },
-        { label: "¿Cuánto cuesta?", go: "precios" },
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    plazos: {
-      say: [
-        "Una landing de captura la tenemos online en <b>48 horas</b>, siempre que el contenido ya esté definido.",
-        "Un sitio completo o una tienda dependen del alcance y de la cantidad de productos. Te lo decimos con fecha concreta en la propuesta, no con un rango vago.",
-      ],
-      chips: [
-        { label: "¿Cómo trabajan?", go: "proceso" },
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    precios: {
-      say: [
-        "No publicamos lista de precios: cada proyecto se cotiza según el alcance real, así no terminás pagando funciones que no vas a usar.",
-        "La cotización sale sin cargo después de una charla corta donde entendemos el negocio.",
-      ],
-      chips: [
-        { label: "Quiero la cotización", go: "humano" },
-        { label: "¿Cómo trabajan?", go: "proceso" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    proceso: {
-      say: [
-        "Trabajamos en cinco pasos: <b>diagnóstico</b> → <b>propuesta</b> → <b>ejecución</b> → <b>entrega con capacitación</b> → <b>soporte</b>.",
-        "Un solo interlocutor para toda la operación digital: no tenés que coordinar entre cinco proveedores distintos.",
-      ],
-      chips: [
-        { label: "Ver la página completa", href: "index.html#servicios" },
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    integraciones: {
-      say: [
-        "Nos conectamos con lo que ya usás: Tiendanube, Shopify, WordPress, WooCommerce, Mercado Pago, n8n y Make.",
-        "Si usás alguna herramienta que no está en esa lista, contámelo y lo vemos: casi todo lo que tiene API se puede integrar.",
-      ],
-      chips: [
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    migracion: {
-      say: [
-        "Sí, migramos tiendas entre plataformas manteniendo el catálogo, los clientes y el posicionamiento que ya ganaste.",
-        "El orden que seguimos: primero aprobás el diseño, después se migra. Nunca al revés.",
-      ],
-      chips: [
-        { label: "¿Cuánto tarda?", go: "plazos" },
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    medicion: {
-      say: [
-        "Medición con Google Analytics 4 y las conversiones cargadas en la cuenta de Ads, para saber qué campaña trae consultas reales y no solo clics.",
-        "Los reportes muestran gasto, consultas y costo por consulta. Sin métricas de vanidad.",
-      ],
-      chips: [
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    regiones: {
-      say: [
-        "Trabajamos con empresas de toda Latinoamérica: Argentina, Uruguay, Paraguay, Chile, Perú, Colombia y México.",
-        "Todo el proceso es remoto, así que la distancia no cambia nada del trabajo.",
-      ],
-      chips: [
-        { label: "Quiero cotizar", go: "humano" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    humano: {
-      say: [
-        "Listo, te paso con el equipo. Escribinos por WhatsApp y te responde una persona:",
-      ],
-      chips: [
-        { label: "Abrir WhatsApp", wa: true, cta: true },
-        { label: "Prefiero mail", go: "mail" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    mail: {
-      say: [
-        'Escribinos a <a href="mailto:hola@studiocomplex.com.ar">hola@studiocomplex.com.ar</a> contándonos qué necesitás y te respondemos con una propuesta.',
-        "También podés dejar tus datos en el formulario de la página de Contacto.",
-      ],
-      chips: [
-        { label: "Ir a Contacto", href: "contacto.html" },
-        { label: "Volver", go: "inicio" },
-      ],
-    },
-
-    nada: {
-      say: [
-        "Esa no la tengo respondida acá, y prefiero no inventarte una respuesta.",
-        "Te paso con una persona del equipo, que te lo contesta bien.",
-      ],
-      chips: [
-        { label: "Abrir WhatsApp", wa: true, cta: true },
-        { label: "Ver las opciones", go: "inicio" },
-      ],
-    },
+  var CONFIG = {
+    endpoint: "/api/chat.php",
+    whatsapp: "5491153362945",
+    privacyUrl: "cookies.html",
+    nudgeDelayMs: 9000,
+    timeoutMs: 45000,
+    maxHistory: 24,
+    maxInput: 800,
   };
 
-  /* --- Texto libre: palabras clave a nodo ------------------------------- */
-  var KEYWORDS = [
-    [/(precio|cuesta|costo|presupuest|cotiza|tarifa|vale|cuanto sale)/, "precios"],
-    [/(cuanto tarda|plazo|demora|tiempo|cuando|urgente|rapido)/, "plazos"],
-    [/(tienda|ecommerce|e-commerce|vender|catalogo|producto|tiendanube|shopify|woo)/, "tienda"],
-    [/(ads|publicidad|pauta|campan|google ads|meta|facebook|instagram|anunci)/, "ads"],
-    [/(automatiz|n8n|make|bot|chatbot|seguimiento|crm|lead)/, "automatizacion"],
-    [/(seo|posicion|buscador|google organico)/, "web"],
-    [/(web|sitio|pagina|landing|wordpress|rediseñ|rediseni)/, "web"],
-    [/(migrar|migracion|mudar|cambiar de plataforma)/, "migracion"],
-    [/(integra|conecta|api|mercado ?pago|pago)/, "integraciones"],
-    [/(como trabajan|proceso|metodolog|pasos|empez)/, "proceso"],
-    [/(donde|pais|argentina|uruguay|mexico|chile|colombia|peru|remoto|latinoam)/, "regiones"],
-    [/(medir|medicion|analytics|ga4|metrica|reporte|conversion)/, "medicion"],
-    [/(hablar|persona|humano|asesor|llamar|telefono|whatsapp|contacto|mail|email)/, "humano"],
-    [/^(hola|buenas|buen dia|buenas tardes|buenas noches|hey|que tal)/, "inicio"],
-  ];
+  var STORE_KEY = "sc-chat-v2";
+  var DEMO = !CONFIG.endpoint || /[?&]chat=demo\b/.test(location.search);
+
+  var WELCOME = {
+    role: "assistant",
+    content:
+      "Hola, soy Complex, el asistente de Studio Complex.\n\nTe ayudo con webs, tiendas online, SEO, campañas y automatizaciones con IA. ¿Qué estás necesitando?",
+    quick: ["Necesito una web", "Quiero vender online", "Quiero más consultas", "Hablar con una persona"],
+  };
 
   /* --- Utilidades ------------------------------------------------------- */
   function el(tag, cls, html) {
@@ -221,71 +44,94 @@
     return n;
   }
 
-  function normalize(s) {
-    return (s || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .trim();
-  }
-
   function escapeHtml(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
 
-  function waLink(context) {
-    var msg = "Hola, vengo de la web de Studio Complex.";
-    if (context) msg += " Me interesa: " + context + ".";
-    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  // Markdown minimo y seguro: **negrita**, [texto](url) y URLs sueltas.
+  function format(text) {
+    var s = escapeHtml(text);
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, function (_, t, u) {
+      var ext = /^https?:/.test(u) && u.indexOf(location.host) === -1;
+      return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
+    });
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, p, u) {
+      return p + '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\//, "") + "</a>";
+    });
+    return s;
+  }
+
+  function uid() {
+    var a = new Uint8Array(12);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
+
+  function origen() {
+    try { return typeof window.scOrigenCampana === "function" ? window.scOrigenCampana() : {}; } catch (e) { return {}; }
+  }
+
+  function waLink(text) {
+    return "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+      encodeURIComponent(text || "Hola, vengo del asistente de la web de Studio Complex.");
   }
 
   /* --- Estado ----------------------------------------------------------- */
-  var state = { log: [], node: "inicio", opened: false, topic: "" };
-  try {
-    var saved = sessionStorage.getItem(STORE_KEY);
-    if (saved) state = JSON.parse(saved);
-  } catch (e) { /* sessionStorage bloqueado: seguimos en memoria */ }
+  function fresh() { return { id: uid(), messages: [], lead: "none", handoff: null, opened: false }; }
+  var state = null;
+  try { state = JSON.parse(sessionStorage.getItem(STORE_KEY)); } catch (e) {}
+  if (!state || !state.id || !Array.isArray(state.messages)) state = fresh();
 
   function persist() {
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  /* --- Markup ----------------------------------------------------------- */
+  /* --- Markup (mismas clases que sc-chat.css) ---------------------------- */
+  var ICON_RESET = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  var ICON_WA = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+
   var root = el("div", "sc-chat");
+  root.setAttribute("data-nosnippet", "");
   root.innerHTML = [
     '<div class="sc-chat-panel" role="dialog" aria-label="Asistente de Studio Complex">',
     '  <div class="sc-chat-head">',
-    '    <span class="sc-chat-av"><img src="assets/images/logos/logo-icon.png" alt=""></span>',
+    '    <span class="sc-chat-av"><img src="/assets/images/logos/logo-icon.png" alt=""></span>',
     '    <span class="sc-chat-id">',
     '      <span class="sc-chat-name">Complex</span>',
-    '      <span class="sc-chat-state">En línea · te respondemos al toque</span>',
+    '      <span class="sc-chat-state">Asistente con IA · responde al instante</span>',
     "    </span>",
-    '    <button type="button" class="sc-chat-close" aria-label="Cerrar el asistente">',
+    '    <button type="button" class="sc-chat-close sc-chat-reset" aria-label="Empezar una conversación nueva" title="Empezar de nuevo">' + ICON_RESET + "</button>",
+    '    <button type="button" class="sc-chat-close" data-close aria-label="Cerrar el asistente">',
     '      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">',
     '        <path d="M13 1L1 13M1 1l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     "      </svg>",
     "    </button>",
     "  </div>",
-    '  <div class="sc-chat-log" aria-live="polite"></div>',
+    '  <div class="sc-chat-log" role="log" aria-live="polite"></div>',
     '  <div class="sc-chat-chips"></div>',
-    '  <form class="sc-chat-form">',
-    '    <input type="text" autocomplete="off" placeholder="Escribí tu consulta..." aria-label="Escribí tu consulta">',
+    '  <form class="sc-chat-form" novalidate>',
+    '    <input type="text" autocomplete="off" maxlength="' + CONFIG.maxInput + '" placeholder="Escribí tu consulta..." aria-label="Escribí tu consulta">',
     '    <button type="submit" aria-label="Enviar">',
     '      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">',
     '        <path d="M1.5 8h11M8 3.5L12.5 8 8 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     "      </svg>",
     "    </button>",
     "  </form>",
-    '  <div class="sc-chat-foot">Asistente automático · para casos puntuales te derivamos a una persona</div>',
+    '  <div class="sc-chat-foot">Asistente con IA: puede equivocarse. Para casos puntuales te pasamos con una persona.' +
+      (DEMO ? " · <b>modo demo</b>" : "") + "</div>",
     "</div>",
     '<div class="sc-chat-nudge" role="status">',
     "  ¿Te ayudo a encontrar lo que buscás?",
     '  <button type="button" aria-label="Cerrar el aviso">&times;</button>',
     "</div>",
-    '<button type="button" class="sc-chat-launcher" aria-label="Abrir el asistente de Studio Complex">',
+    '<button type="button" class="sc-chat-launcher" aria-label="Abrir el asistente de Studio Complex" aria-expanded="false">',
     '  <span class="sc-chat-ico">',
     '    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">',
     '      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -296,151 +142,243 @@
   ].join("\n");
   document.body.appendChild(root);
 
-  var panel = root.querySelector(".sc-chat-panel");
   var logBox = root.querySelector(".sc-chat-log");
   var chipBox = root.querySelector(".sc-chat-chips");
   var form = root.querySelector(".sc-chat-form");
   var input = form.querySelector("input");
+  var sendBtn = form.querySelector("button");
   var nudge = root.querySelector(".sc-chat-nudge");
+  var launcher = root.querySelector(".sc-chat-launcher");
+  var busy = false;
 
   /* --- Render ----------------------------------------------------------- */
-  function paint(who, text, animate) {
-    var m = el("div", "sc-chat-msg " + who, text);
-    if (!animate) m.style.animation = "none";
-    logBox.appendChild(m);
-    logBox.scrollTop = logBox.scrollHeight;
-  }
+  function scrollDown() { logBox.scrollTop = logBox.scrollHeight; }
 
-  function push(who, text) {
-    /* Lo que escribe la persona se escapa: los textos del bot llevan
-       etiquetas a proposito, lo tipeado no. */
-    var safe = who === "me" ? escapeHtml(text) : text;
-    state.log.push({ who: who, text: safe });
-    persist();
-    paint(who, safe, true);
+  function bubble(m, animate) {
+    var b = el("div", "sc-chat-msg " + (m.role === "user" ? "me" : "bot") + (m.error ? " err" : ""), format(m.content));
+    if (!animate) b.style.animation = "none";
+    logBox.appendChild(b);
   }
 
   function chips(list) {
     chipBox.innerHTML = "";
-    (list || []).forEach(function (c) {
-      var b = el("button", "sc-chat-chip" + (c.cta ? " cta" : ""), c.label);
-      b.type = "button";
-      b.addEventListener("click", function () {
-        if (c.wa) {
-          push("me", c.label);
-          window.open(waLink(state.topic), "_blank", "noopener");
-          return;
-        }
-        if (c.href) {
-          push("me", c.label);
-          window.location.href = c.href;
-          return;
-        }
-        push("me", c.label);
-        state.topic = c.label === "Volver" ? state.topic : c.label;
-        go(c.go);
-      });
-      chipBox.appendChild(b);
+    if (busy) return;
+    (list || []).slice(0, 4).forEach(function (q) {
+      var c = el("button", "sc-chat-chip");
+      c.type = "button";
+      c.textContent = q;
+      c.addEventListener("click", function () { send(q); });
+      chipBox.appendChild(c);
     });
   }
 
+  function handoffCard(h) {
+    var old = logBox.querySelector(".sc-chat-card");
+    if (old) old.remove();
+    var card = el("div", "sc-chat-card");
+    card.appendChild(el("p", null, escapeHtml(h.title || "Seguí la conversación con el equipo por WhatsApp. Ya va con el resumen.")));
+    var a = el("a", "sc-chat-wa", ICON_WA + "<span>Seguir por WhatsApp</span>");
+    a.href = waLink(h.text);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.addEventListener("click", function () { track("chat_whatsapp", { lead_status: state.lead }); });
+    card.appendChild(a);
+    logBox.appendChild(card);
+  }
+
+  function render() {
+    logBox.innerHTML = "";
+    logBox.appendChild(el("p", "sc-chat-note",
+      'Responde una IA entrenada con el contenido de esta web. No compartas datos sensibles. <a href="' + CONFIG.privacyUrl + '">Privacidad</a>.'));
+    bubble(WELCOME, false);
+    state.messages.forEach(function (m) { bubble(m, false); });
+    var last = state.messages[state.messages.length - 1];
+    chips(last ? last.quick : WELCOME.quick);
+    if (state.handoff) handoffCard(state.handoff);
+    scrollDown();
+  }
+
   var typingEl = null;
-  function typing(on) {
+  function setBusy(on) {
+    busy = on;
+    sendBtn.disabled = on;
     if (on) {
-      if (typingEl) return;
-      typingEl = el("div", "sc-chat-typing", "<span></span><span></span><span></span>");
-      logBox.appendChild(typingEl);
-      logBox.scrollTop = logBox.scrollHeight;
+      chipBox.innerHTML = "";
+      if (!typingEl) {
+        typingEl = el("div", "sc-chat-typing", "<span></span><span></span><span></span>");
+        typingEl.setAttribute("aria-label", "Complex está escribiendo");
+        logBox.appendChild(typingEl);
+        scrollDown();
+      }
     } else if (typingEl) {
       typingEl.remove();
       typingEl = null;
     }
   }
 
-  function go(id) {
-    var node = NODES[id] || NODES.nada;
-    state.node = NODES[id] ? id : "nada";
+  /* --- Conversacion ----------------------------------------------------- */
+  function send(text) {
+    if (busy) return;
+    text = String(text).trim().slice(0, CONFIG.maxInput);
+    if (!text) return;
+    var m = { role: "user", content: text };
+    state.messages.push(m);
     persist();
-    chips([]);
-    var i = 0;
-    (function next() {
-      if (i >= node.say.length) {
-        chips(node.chips);
-        return;
-      }
-      typing(true);
-      setTimeout(function () {
-        typing(false);
-        push("bot", node.say[i]);
-        i++;
-        next();
-      }, i === 0 ? 420 : 620);
-    })();
-  }
-
-  function answer(text) {
-    var t = normalize(text);
-    for (var i = 0; i < KEYWORDS.length; i++) {
-      if (KEYWORDS[i][0].test(t)) { go(KEYWORDS[i][1]); return; }
+    bubble(m, true);
+    if (state.messages.filter(function (x) { return x.role === "user"; }).length === 1) {
+      track("chat_first_message", { page: location.pathname });
     }
-    go("nada");
+    setBusy(true);
+    (DEMO ? demoReply(text) : callBackend())
+      .then(receive)
+      .catch(function () {
+        receive({
+          reply: "Se me cortó la conexión. Probá de nuevo en unos segundos o escribinos directo por WhatsApp.",
+          error: true,
+          handoff: { title: "Mientras tanto, te responde una persona del equipo.", text: "Hola, quise usar el asistente de la web de Studio Complex y no me respondió. Mi consulta: " + text },
+        });
+      });
   }
 
-  /* --- Interaccion ------------------------------------------------------ */
+  function callBackend() {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.timeoutMs);
+    var o = origen();
+    var history = state.messages
+      .filter(function (m) { return !m.error; })
+      .slice(-CONFIG.maxHistory)
+      .map(function (m) { return { role: m.role, content: m.content }; });
+    return fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        session_id: state.id,
+        messages: history,
+        page: location.pathname,
+        page_title: document.title,
+        utm: o,
+        referrer: document.referrer || "",
+        landing: o.landing_page || "",
+      }),
+      signal: ctrl ? ctrl.signal : undefined,
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function receive(res) {
+    setBusy(false);
+    var bot = {
+      role: "assistant",
+      content: (res && res.reply) || "Perdón, no pude procesar eso. ¿Me lo contás de otra forma?",
+      quick: res && Array.isArray(res.quick_replies) ? res.quick_replies.slice(0, 4) : [],
+      error: !!(res && res.error),
+    };
+    state.messages.push(bot);
+    if (res && res.lead_status && res.lead_status !== state.lead) {
+      if (res.lead_status === "complete") track("generate_lead", { form_id: "chatbot", page: location.pathname });
+      state.lead = res.lead_status;
+    }
+    if (res && res.handoff) state.handoff = res.handoff;
+    persist();
+    bubble(bot, true);
+    chips(bot.quick);
+    if (state.handoff) handoffCard(state.handoff);
+    scrollDown();
+  }
+
+  /* --- Abrir / cerrar --------------------------------------------------- */
   function open() {
     root.classList.add("is-open");
+    launcher.setAttribute("aria-expanded", "true");
     nudge.classList.remove("is-visible");
-    if (!state.opened) {
-      state.opened = true;
-      persist();
-      go("inicio");
-    }
-    setTimeout(function () { input.focus(); }, 60);
+    if (!state.opened) { state.opened = true; persist(); }
+    track("chat_open", { page: location.pathname });
+    scrollDown();
+    setTimeout(function () { if (window.innerWidth > 767) input.focus(); }, 60);
   }
 
   function close() {
     root.classList.remove("is-open");
+    launcher.setAttribute("aria-expanded", "false");
   }
 
-  root.querySelector(".sc-chat-launcher").addEventListener("click", function () {
+  launcher.addEventListener("click", function () {
     root.classList.contains("is-open") ? close() : open();
   });
-  root.querySelector(".sc-chat-close").addEventListener("click", close);
+  root.querySelector("[data-close]").addEventListener("click", close);
+  root.querySelector(".sc-chat-reset").addEventListener("click", function () {
+    state = fresh();
+    state.opened = true;
+    persist();
+    render();
+    input.focus();
+  });
   nudge.querySelector("button").addEventListener("click", function (e) {
     e.stopPropagation();
     nudge.classList.remove("is-visible");
     try { sessionStorage.setItem(STORE_KEY + "-nudge", "off"); } catch (err) {}
   });
-  nudge.addEventListener("click", open);
+  nudge.addEventListener("click", function () { track("chat_teaser_click"); open(); });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && root.classList.contains("is-open")) close();
+    if (e.key === "Escape" && root.classList.contains("is-open")) { close(); launcher.focus(); }
+  });
+
+  // Cualquier enlace a #chat (o con data-chat-open="pregunta") abre el asistente.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#chat"],[data-chat-open]');
+    if (!a) return;
+    e.preventDefault();
+    open();
+    var q = a.getAttribute("data-chat-open");
+    if (q && q.length > 1) send(q);
   });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var v = input.value.trim();
-    if (!v) return;
+    var v = input.value;
     input.value = "";
-    push("me", v);
-    state.topic = v;
-    persist();
-    chips([]);
-    typing(true);
-    setTimeout(function () { typing(false); answer(v); }, 500);
+    send(v);
   });
 
-  /* --- Arranque --------------------------------------------------------- */
-  if (state.log.length) {
-    state.log.forEach(function (m) { paint(m.who, m.text, false); });
-    chips((NODES[state.node] || NODES.inicio).chips);
+  /* --- Modo demo (sin IA) ----------------------------------------------- */
+  function demoReply(text) {
+    var t = text.toLowerCase();
+    var n = state.messages.filter(function (m) { return m.role === "user"; }).length;
+    var r;
+    if (/persona|hablar|whatsapp|llamad/.test(t)) {
+      r = { reply: "Dale. Te dejo el acceso directo a WhatsApp con el resumen de la charla, así no te preguntamos todo de nuevo.", quick: [],
+        handoff: { title: "Te responde una persona del equipo.", text: "Hola, vengo del asistente de la web de Studio Complex." } };
+    } else if (/precio|cuesta|costo|cotiz/.test(t)) {
+      r = { reply: "No tenemos lista de precios: cada proyecto se cotiza **a medida**, y la cotización y la primera reunión son sin cargo. ¿Qué necesitás resolver?",
+        quick: ["Una web nueva", "Una tienda online", "Más consultas"] };
+    } else if (n === 1) {
+      r = { reply: "Buenísimo. Para orientarte bien: **¿de qué rubro es tu negocio?**", quick: ["Comercio", "Servicios", "Industria"] };
+    } else if (n === 2) {
+      r = { reply: "Perfecto. ¿Hoy tenés sitio web o tienda? Si es así, contame en qué plataforma está.", quick: ["No tengo", "WordPress", "Tiendanube"] };
+    } else if (n === 3) {
+      r = { reply: "Con eso el equipo ya puede armarte una propuesta. ¿Me dejás tu **nombre y un WhatsApp o email**?", quick: [] };
+    } else {
+      r = { reply: "¡Gracias! El equipo te escribe en menos de 24 horas hábiles. Si querés adelantarte, seguí por WhatsApp.", quick: [], lead: "complete",
+        handoff: { title: "Tu resumen ya está listo para enviar.", text: "Hola, vengo del asistente de la web de Studio Complex." } };
+    }
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ reply: r.reply, quick_replies: r.quick, handoff: r.handoff || null, lead_status: r.lead || "partial" });
+      }, 700);
+    });
   }
 
+  /* --- Arranque --------------------------------------------------------- */
+  render();
   var nudgeOff = false;
   try { nudgeOff = sessionStorage.getItem(STORE_KEY + "-nudge") === "off"; } catch (e) {}
   if (!state.opened && !nudgeOff) {
     setTimeout(function () {
       if (!root.classList.contains("is-open")) nudge.classList.add("is-visible");
-    }, 9000);
+    }, CONFIG.nudgeDelayMs);
   }
 })();
