@@ -5,6 +5,127 @@
 
 NOTAS = [
 {
+"slug": "como-vender-en-un-vivo",
+"cat": "Novedades",
+"serv": ("servicio-tiendas-online.html", "Tiendas online"),
+"titulo": "Cómo vender en un vivo: por qué nadie compra lo que puede comprar mañana",
+"bajada": "Un vivo con comentarios y corazones pero sin ventas tiene un problema: no hay motivo para comprar en ese momento. Cómo armar una oferta que solo exista en vivo.",
+"min": 2,
+"portada": "como-vender-en-un-vivo",
+"fecha": ("2026-12-15", "15 dic 2026"),
+"cuerpo": """
+<p>Imaginá una marca de cosmética natural que hace una hora de vivo mostrando cremas. Comentarios, corazones, buena onda. Ventas: cero. Al otro día, dos personas compran en la web lo mismo que se mostró.</p>
+
+<h2>El problema: no le diste un motivo para comprar ahora</h2>
+
+<p>No es que el vivo no funcione. Es que si el beneficio está mañana también, la gente lo deja para mañana. Y mañana se olvida.</p>
+
+<p>Cuando el vivo está bien armado, los números cambian: según McKinsey, las empresas que venden en vivo reportan tasas de conversión cercanas al 30 %, hasta diez veces más que en el e-commerce convencional (<a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/its-showtime-how-live-commerce-is-transforming-the-shopping-experience" target="_blank" rel="noopener">McKinsey, 2021</a>). La diferencia no la hace el vivo en sí, sino tener un motivo para comprar en ese momento.</p>
+
+<h2>Vivo catálogo o vivo que vende</h2>
+
+<ul>
+<li><strong>Qué muestra:</strong> el vivo catálogo pasa todos los productos, uno tras otro. El vivo que vende muestra pocos productos con una historia.</li>
+<li><strong>Oferta:</strong> en el catálogo, la misma que en la web. En el que vende, algo que solo existe en el vivo.</li>
+<li><strong>Urgencia:</strong> en el catálogo, ninguna. En el que vende, un cupón de diez minutos o para los primeros cinco.</li>
+<li><strong>Tono:</strong> el catálogo se lee. El que vende es un programa: primero entretiene, después vende.</li>
+<li><strong>Tienda:</strong> en el catálogo, el cupón se carga después. En el que vende, el cupón funciona en el segundo en que lo nombrás.</li>
+</ul>
+
+<h2>La solución: algo que solo exista en el vivo</h2>
+
+<ul>
+<li><strong>Una oferta exclusiva:</strong> un producto que se lanza ese día, un precio que no está en la web, o un cupón que dura diez minutos o sirve solo para los primeros cinco.</li>
+<li><strong>Pensalo como un programa.</strong> Primero entretiene, después vende.</li>
+<li><strong>Del lado técnico:</strong> el cupón tiene que estar cargado y probado en la tienda antes de salir al aire. Si falla en el momento, se pierde la venta y la confianza. En [WooCommerce](servicio-woocommerce.html) y [Tiendanube](servicio-tiendanube.html) se pueden programar cupones con vencimiento y límite de usos.</li>
+</ul>
+
+<p>Y si querés que el vivo llegue a gente nueva, sumale el [anuncio en vivo de Meta](nota-anuncios-en-vivo-de-meta-como-usar-tu-vivo-como-anuncio.html).</p>
+
+<h2>Un caso típico</h2>
+
+<p>Una marca pasa de mostrar todo el catálogo a presentar un solo lanzamiento por vivo, con un cupón que dura lo que dura la transmisión. El cupón se prueba en la tienda una hora antes. Las ventas se concentran durante el vivo en lugar de diluirse en la semana.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Cuánto tiene que durar un vivo para vender?</strong></p>
+
+<p>No hay una duración mágica. Importa más tener un momento claro de oferta que estirar el vivo.</p>
+
+<p><strong>¿El cupón conviene en porcentaje o en monto fijo?</strong></p>
+
+<p>Depende del margen. Lo importante es que sea simple de decir en voz alta y de cargar en el checkout.</p>
+
+<p><strong>¿Qué hago si el cupón falla en vivo?</strong></p>
+
+<p>Tené un plan B listo (un link directo con el descuento aplicado) y probalo antes de salir.</p>
+
+<h2>¿Qué ofrecerías en tu negocio que solo se consiga en vivo?</h2>
+
+<p>En Studio Complex armamos tiendas donde el cupón funciona en el segundo en que lo nombrás. [Conocé cómo trabajamos las tiendas online](servicio-tiendas-online.html).</p>
+"""
+},
+{
+"slug": "anuncios-en-vivo-de-meta-como-usar-tu-vivo-como-anuncio",
+"cat": "Novedades",
+"serv": ("servicio-tiendas-online.html", "Tiendas online"),
+"titulo": "Anuncios en vivo de Meta: cómo usar tu vivo como anuncio",
+"bajada": "Meta permite convertir un vivo en anuncio y mostrarlo a gente nueva mientras estás al aire. Cómo aprovecharlo en una pyme y qué preparar en tu tienda.",
+"min": 2,
+"portada": "anuncios-en-vivo-de-meta-como-usar-tu-vivo-como-anuncio",
+"fecha": ("2026-12-15", "15 dic 2026"),
+"cuerpo": """
+<p>Imaginá una tienda de ropa de Flores que se prepara toda la semana para el vivo: percheros armados, buena luz, guion. Se conectan 14 personas, tres son de la familia. Es el miedo más común de las pymes con las ventas en vivo: hablarle a una sala vacía.</p>
+
+<h2>El problema: el vivo solo lo ve quien ya te sigue</h2>
+
+<p>Un vivo orgánico llega sobre todo a tus seguidores actuales. Si tu cuenta es chica, la audiencia del vivo también.</p>
+
+<p>En 2026 Meta presentó los anuncios de video en vivo (Live Video Ads) para Facebook e Instagram, que permiten mostrar una transmisión en curso como anuncio a gente que no te sigue. Fuentes: <a href="https://www.mediapost.com/publications/article/418022/" target="_blank" rel="noopener">MediaPost</a> y <a href="https://chainstoreage.com/meta-enables-brands-run-live-shopping-streams-facebook-ads" target="_blank" rel="noopener">Chain Store Age</a>.</p>
+
+<h2>Vivo común o vivo como anuncio</h2>
+
+<ul>
+<li><strong>Quién lo ve:</strong> el vivo orgánico, tus seguidores. El vivo como anuncio, tus seguidores y gente nueva.</li>
+<li><strong>Dónde aparece:</strong> el orgánico, en tu perfil y en las notificaciones. El anuncio, en el inicio, en historias y en reels.</li>
+<li><strong>Botón a la tienda:</strong> en el orgánico no siempre. En el anuncio sí, y lleva directo a comprar.</li>
+<li><strong>Pieza extra a producir:</strong> ninguna en los dos casos. El vivo ya es el anuncio.</li>
+<li><strong>Costo:</strong> el orgánico es gratis. El anuncio usa presupuesto de pauta.</li>
+</ul>
+
+<h2>La solución: dos cosas para hacerlo bien</h2>
+
+<ul>
+<li><strong>Programalo con anticipación.</strong> Dejá el anuncio armado unas horas antes para que esté aprobado cuando arrancás.</li>
+<li><strong>Mandá el botón a una página donde se pueda comprar sin vueltas.</strong> Si la gente llega desde el vivo a una tienda lenta o con un checkout largo, la oportunidad se pierde. Ahí una [tienda online bien armada](servicio-tiendas-online.html) hace la diferencia.</li>
+</ul>
+
+<p>Si todavía no elegiste plataforma, mirá [Tiendanube, Shopify o WooCommerce: cuál conviene](nota-tiendanube-shopify-o-woocommerce.html). Y si vas a sumar pauta, conocé cómo trabajamos las [campañas de anuncios](servicio-campanas-ads.html).</p>
+
+<h2>Un caso típico</h2>
+
+<p>Una marca que ya hace vivos, pero siempre con la misma audiencia, arma el anuncio del vivo con un presupuesto chico, segmentado por zona e intereses. El vivo arranca con gente nueva en la sala, y el botón lleva a la categoría de productos que se muestran ese día, no a la home.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Necesito una cuenta grande para usarlo?</strong></p>
+
+<p>No. Justamente sirve más cuando tu audiencia propia es chica.</p>
+
+<p><strong>¿Tengo que grabar un video aparte para el anuncio?</strong></p>
+
+<p>No. El contenido del anuncio es el vivo mismo.</p>
+
+<p><strong>¿A dónde tiene que llevar el botón?</strong></p>
+
+<p>A la página de los productos que mostrás en el vivo, con compra directa, no a la home.</p>
+
+<h2>¿Tu tienda está lista para recibir ese tráfico?</h2>
+
+<p>En Studio Complex armamos tiendas pensadas para que la persona que llega desde un anuncio compre sin vueltas. [Mirá cómo trabajamos las tiendas online](servicio-tiendas-online.html).</p>
+"""
+},
+{
 "slug": "wp-rocket-falla-critica-bajo-ataque-actualiza-tu-wordpress-ya",
 "cat": "Novedades",
 "serv": ("servicio-desarrollo-web.html", "Desarrollo web"),
