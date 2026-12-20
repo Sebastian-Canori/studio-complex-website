@@ -15,7 +15,7 @@ if (!function_exists('sc_kb_build')) {
     /** Páginas que no aportan (formularios, avisos, utilitarias). */
     function sc_kb_skip(string $name): bool
     {
-        return (bool)preg_match('/^(gracias|error|agenda|formulario-|cookies|404|test|prueba|borrador)/i', $name);
+        return (bool)preg_match('/^(gracias|error|formulario-|cookies|404|test|prueba|borrador)/i', $name);
     }
 
     /** Orden: primero lo comercial, después casos y notas. */
@@ -24,7 +24,7 @@ if (!function_exists('sc_kb_build')) {
         $n = basename($rel);
         if ($n === 'index.html' && dirname($rel) === '.') return 0;
         if (str_starts_with($n, 'servicio-')) return 1;
-        if (preg_match('/^(planes|preguntas-frecuentes|sobre-nosotros|equipo|contacto|trabajos|partners)/', $n)) return 2;
+        if (preg_match('/^(planes|preguntas-frecuentes|sobre-nosotros|equipo|contacto|agenda|trabajos|partners)/', $n)) return 2;
         if (str_starts_with($n, 'diseno-web-')) return 3;
         if (str_starts_with($n, 'caso-')) return 4;
         return 5; // notas del blog y el resto
@@ -112,6 +112,9 @@ if (!function_exists('sc_kb_build')) {
     function sc_kb_build(string $root, string $base): string
     {
         $parts = [];
+        // Información confirmada por el equipo que no está (o todavía no está) en la web.
+        $extra = (string)@file_get_contents(__DIR__ . '/chat-extra.md');
+        if (trim($extra) !== '') $parts[] = "=== Información confirmada por el equipo (vale como la web; si choca con una página, manda esto)\n\n" . trim($extra) . "\n";
         $llms = (string)@file_get_contents($root . '/llms.txt');
         if ($llms !== '') $parts[] = "=== Resumen oficial de Studio Complex (llms.txt)\n\n" . trim($llms) . "\n";
         foreach (sc_kb_files($root) as $rel => $f) {
@@ -129,7 +132,7 @@ $scKbCache = $scKbCache ?? null;
 
 if ($scKbCache) {
     $newest = 0;
-    foreach (array_merge([$scKbRoot . '/llms.txt', __FILE__], array_values(sc_kb_files($scKbRoot))) as $f) $newest = max($newest, (int)@filemtime($f));
+    foreach (array_merge([$scKbRoot . '/llms.txt', __FILE__, __DIR__ . '/chat-extra.md'], array_values(sc_kb_files($scKbRoot))) as $f) $newest = max($newest, (int)@filemtime($f));
     $cachedAt = (int)@filemtime($scKbCache);
     if ($cachedAt >= $newest && $cachedAt > time() - 86400) {
         $cached = (string)@file_get_contents($scKbCache);

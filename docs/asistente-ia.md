@@ -10,6 +10,7 @@ Mismo esquema que el chatbot de sebastiancanori.com.ar (repo marca-personal), ad
 | Backend | `api/chat.php` | Valida, limita abuso, llama a Claude con salida estructurada, guarda en SQLite, carga el lead en el panel y avisa por mail. |
 | Prompt | `api/chat-prompt.php` | Reglas del asistente: tono, calificación, precios, derivación y límites. |
 | Base de conocimiento | `api/chat-knowledge.php` | Se arma sola con `llms.txt` y el texto de todas las páginas publicadas (servicios, planes, preguntas frecuentes, casos y notas). Cada página o nota nueva entra sola. Caché en `~/chatbot/conocimiento.txt`, se rearma cuando cambia una página o cada 24 h. |
+| Info extra | `api/chat-extra.md` | Datos confirmados por el equipo que no están en la web (partner de Tiendanube, mínimo de pauta, diferenciales, reunión de 30 min). Pesa más que la web si chocan. |
 | Protección | `api/.htaccess` | Solo se sirve `chat.php`. |
 
 ## Configuración en el servidor (fuera de public_html)
