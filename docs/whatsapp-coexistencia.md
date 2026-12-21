@@ -21,7 +21,7 @@ hosting de la web (`api/whatsapp.php`). El número sigue en la app WhatsApp Busi
    Pide razón social, dirección, teléfono, web y, si no lo encuentra, constancia de AFIP o factura de servicio.
 2. **Crear la app** en developers.facebook.com → Mis apps → Crear app → caso de uso "Conectarse con clientes
    a través de WhatsApp" → tipo Business, vinculada al portfolio de Studio Complex.
-   - Configuración básica: ícono, categoría y política de privacidad (https://studiocomplex.com.ar/privacidad.html).
+   - Configuración básica: ícono, categoría y política de privacidad. **La web hoy no tiene una** (solo cookies.html): hay que publicar privacidad.html antes de la revisión.
 3. **Webhook**: WhatsApp → Configuración → URL `https://studiocomplex.com.ar/api/whatsapp.php`, token de
    verificación = `wa_verify_token`. Suscribir los campos `messages` y `smb_message_echoes`.
 4. **Facebook Login for Business** → Configuraciones → crear una con la variante "WhatsApp Embedded Signup".
