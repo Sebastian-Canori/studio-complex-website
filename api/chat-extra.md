@@ -7,7 +7,6 @@ Este archivo lo lee el asistente junto con las páginas del sitio. Se edita acá
 
 ## Pauta (Google Ads y Meta Ads)
 - Inversión mínima en pauta: $15.000 por día.
-- Cuando la inversión supera los $60.000 por día, el honorario de gestión es el 15% de la inversión.
 
 ## Idioma
 - Atendemos y trabajamos en español. No ofrecemos atención ni reuniones en inglés.
