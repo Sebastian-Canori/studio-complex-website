@@ -32,11 +32,11 @@ CUERPO = """<section class="sc-legal">
 
               <h2>Con quién se comparten</h2>
 
-              <p>Con los servicios que usamos para funcionar, y solo en lo necesario: nuestro hosting, donde se guardan las consultas; Meta, que es dueña de WhatsApp; Anthropic, que procesa los mensajes del asistente con IA para generar la respuesta; y nuestro correo. Algunos de estos servicios pueden procesar datos fuera de Argentina.</p>
+              <p>Con los servicios que usamos para funcionar, y solo en lo necesario: nuestro hosting, donde se guardan las consultas; Meta, que es dueña de WhatsApp; Anthropic, que procesa los mensajes del asistente con IA para generar la respuesta; Telegram, por donde el equipo recibe los avisos de consultas nuevas con tus datos de contacto; y nuestro correo. Algunos de estos servicios pueden procesar datos fuera de Argentina.</p>
 
               <h2>Cuánto tiempo los guardamos</h2>
 
-              <p>Mientras haga falta para atender tu consulta o el servicio contratado, y lo que pida la ley en temas de facturación. Después los borramos.</p>
+              <p>Mientras haga falta para atender tu consulta o el servicio contratado, y lo que pida la ley en temas de facturación. Los borramos cuando nos lo pedís.</p>
 
               <h2>Tus derechos</h2>
 
