@@ -1,5 +1,6 @@
-# Solo se expone chat.php; el resto de la carpeta (prompt, base de conocimiento) no se sirve.
+# Solo se exponen chat.php (web), whatsapp.php (webhook de Meta) y wa-conectar.php (alta del número, con clave).
+# El resto de la carpeta (prompt, base de conocimiento) no se sirve.
 Options -Indexes
-<FilesMatch "^(?!chat\.php$).*">
+<FilesMatch "^(?!(chat|whatsapp|wa-conectar)\.php$).*">
   Require all denied
 </FilesMatch>
