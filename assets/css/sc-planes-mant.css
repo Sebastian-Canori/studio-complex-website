@@ -1,0 +1,17 @@
+/* Planes de mantenimiento WooCommerce (página interna). Usa las variables de la marca de main.css. */
+.scpm-precio{display:flex;align-items:baseline;gap:6px}
+.scpm-precio .moneda{font-size:18px;font-weight:600;color:var(--tj-color-text-body)}
+.scpm-precio .price{font-size:48px;font-weight:700;color:var(--tj-color-heading-primary);line-height:1}
+.scpm-precio .periodo{font-size:16px;color:var(--tj-color-text-body-2)}
+.scpm-cambios{display:inline-flex;align-items:center;gap:8px;position:relative}
+.scpm-ayuda{flex:0 0 auto;width:44px;height:44px;margin:-10px -8px -10px -6px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scpm-ayuda span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--tj-color-theme-primary);color:var(--tj-color-theme-primary);font-size:13px;font-weight:700;line-height:19px;text-align:center}
+.scpm-ayuda[aria-expanded="true"] span{background:var(--tj-color-theme-primary);color:#07090c}
+.scpm-ayuda:focus-visible{outline:2px solid var(--tj-color-theme-secondary);outline-offset:2px;border-radius:50%}
+.scpm-pop{position:absolute;z-index:30;top:calc(100% + 10px);left:0;width:min(300px,78vw);padding:16px 18px;border-radius:12px;background:var(--tj-color-theme-dark);border:1px solid var(--tj-color-border-1);box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.45;color:var(--tj-color-text-body)}
+[data-theme="light"] .scpm-pop{background:#fff;box-shadow:0 18px 40px rgba(15,23,32,.14)}
+.scpm-pop[hidden]{display:none}
+.scpm-pop strong{display:block;margin-bottom:8px;color:var(--tj-color-heading-primary);font-size:15px}
+.scpm-pop ul{margin:0;padding:0;list-style:none}
+.scpm-pop li{position:relative;padding-left:16px;margin:4px 0}
+.scpm-pop li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--tj-color-theme-primary)}
