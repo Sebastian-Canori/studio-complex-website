@@ -1,17 +1,86 @@
-/* Planes de mantenimiento WooCommerce (página interna). Usa las variables de la marca de main.css. */
-.scpm-precio{display:flex;align-items:baseline;gap:6px}
-.scpm-precio .moneda{font-size:18px;font-weight:600;color:var(--tj-color-text-body)}
-.scpm-precio .price{font-size:48px;font-weight:700;color:var(--tj-color-heading-primary);line-height:1}
-.scpm-precio .periodo{font-size:16px;color:var(--tj-color-text-body-2)}
-.scpm-cambios{display:inline-flex;align-items:center;gap:8px;position:relative}
-.scpm-ayuda{flex:0 0 auto;width:44px;height:44px;margin:-10px -8px -10px -6px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.scpm-ayuda span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--tj-color-theme-primary);color:var(--tj-color-theme-primary);font-size:13px;font-weight:700;line-height:19px;text-align:center}
-.scpm-ayuda[aria-expanded="true"] span{background:var(--tj-color-theme-primary);color:#07090c}
-.scpm-ayuda:focus-visible{outline:2px solid var(--tj-color-theme-secondary);outline-offset:2px;border-radius:50%}
-.scpm-pop{position:absolute;z-index:30;top:calc(100% + 10px);left:0;width:min(300px,78vw);padding:16px 18px;border-radius:12px;background:var(--tj-color-theme-dark);border:1px solid var(--tj-color-border-1);box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.45;color:var(--tj-color-text-body)}
-[data-theme="light"] .scpm-pop{background:#fff;box-shadow:0 18px 40px rgba(15,23,32,.14)}
-.scpm-pop[hidden]{display:none}
-.scpm-pop strong{display:block;margin-bottom:8px;color:var(--tj-color-heading-primary);font-size:15px}
-.scpm-pop ul{margin:0;padding:0;list-style:none}
-.scpm-pop li{position:relative;padding-left:16px;margin:4px 0}
-.scpm-pop li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--tj-color-theme-primary)}
+/* Mantenimiento WooCommerce (servicio-mantenimiento-woocommerce.html). Usa las variables de .sc-sv (sc-sv.css). */
+.scpm .scpm-h1{font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.02}
+.scpm-demo{display:flex;align-items:center;justify-content:center}
+.scpm-demo-caja{width:min(380px,100%);border-radius:var(--radio);background:var(--sup-1);box-shadow:inset 0 0 0 1px var(--borde),0 30px 60px rgba(0,0,0,.25);padding:22px 24px}
+.scpm-demo-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--borde);color:var(--tj-color-text-body-2);font-size:14px}
+.scpm-demo-top img{width:34px;height:auto}
+.scpm-demo-caja ul{list-style:none;margin:0;padding:0}
+.scpm-demo-caja li{display:flex;align-items:center;gap:12px;padding:11px 0;color:var(--tj-color-heading-primary);font-weight:600;font-size:16px}
+.scpm-demo-caja li+li{border-top:1px dashed var(--borde)}
+.scpm-demo-caja li i{flex:0 0 26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--naranja) 16%,transparent);color:var(--naranja);font-style:normal;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.scpm-angosto{max-width:780px}
+.scpm-angosto p{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.7;color:var(--tj-color-text-body);margin:0 0 16px}
+.scpm-angosto h2{margin-bottom:26px}
+.scpm a:not(.sc-sv-btn):not(.sc-sv-caso){color:var(--naranja);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.scpm-resalto{margin-top:26px!important;padding:18px 22px;border-radius:14px;background:var(--sup-1);box-shadow:inset 3px 0 0 var(--naranja),inset 0 0 0 1px var(--borde);color:var(--tj-color-heading-primary)!important;font-weight:600}
+/* ---- tabla de planes */
+.scpm-tabla-wrap{border-radius:var(--radio);background:var(--sup-1);box-shadow:inset 0 0 0 1px var(--borde);padding:8px 8px 0}
+.scpm-tabla{width:100%;border-collapse:separate;border-spacing:0}
+.scpm-tabla th,.scpm-tabla td{padding:16px 18px;vertical-align:middle}
+.scpm-tabla thead th{text-align:center;padding:26px 16px 22px;vertical-align:top}
+.scpm-plan-nombre{display:block;font-size:20px;font-weight:700;color:var(--tj-color-heading-primary)}
+.scpm-plan-precio{display:block;margin:6px 0 8px;font-size:40px;font-weight:800;line-height:1.05;color:var(--tj-color-heading-primary);letter-spacing:-.02em}
+.scpm-plan-precio small{font-size:15px;font-weight:600;color:var(--tj-color-text-body-2);letter-spacing:0}
+.scpm-plan-para{display:block;font-size:14px;line-height:1.45;font-weight:400;color:var(--tj-color-text-body)}
+.scpm-tabla tbody th{text-align:left;font-weight:600;color:var(--tj-color-heading-primary);border-top:1px solid var(--borde);width:30%}
+.scpm-tabla tbody td{text-align:center;color:var(--tj-color-text-body);border-top:1px solid var(--borde)}
+.scpm-tabla .scpm-no{color:var(--tj-color-text-body-2);opacity:.75}
+.scpm-tabla .scpm-dest{background:color-mix(in srgb,var(--naranja) 8%,transparent);box-shadow:inset 1px 0 0 var(--naranja),inset -1px 0 0 var(--naranja)}
+.scpm-tabla thead th.scpm-dest{border-radius:16px 16px 0 0;box-shadow:inset 1px 0 0 var(--naranja),inset -1px 0 0 var(--naranja),inset 0 4px 0 var(--naranja)}
+.scpm-tabla thead th.scpm-dest .scpm-plan-nombre{color:var(--naranja)}
+.scpm-tabla tbody tr:last-of-type td.scpm-dest,.scpm-tabla tbody tr.scpm-ultima td.scpm-dest{border-radius:0 0 16px 16px;box-shadow:inset 1px 0 0 var(--naranja),inset -1px 0 0 var(--naranja),inset 0 -1px 0 var(--naranja)}
+.scpm-tabla td.scpm-dest{color:var(--tj-color-heading-primary);font-weight:600}
+.scpm-fila{display:inline-flex;align-items:center;gap:4px}
+.scpm-ayuda{flex:0 0 auto;width:44px;height:44px;margin:-12px -8px -12px 0;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scpm-ayuda span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--naranja);color:var(--naranja);font-size:13px;font-weight:700;line-height:19px;text-align:center;transition:background .15s,color .15s}
+.scpm-ayuda[aria-expanded="true"] span{background:var(--naranja);color:#07090c}
+.scpm-ayuda:focus-visible{outline:2px solid var(--cian);outline-offset:-4px;border-radius:50%}
+.scpm-tabla tr[hidden]{display:none!important}
+.scpm-exp-fila td{padding:0 18px 18px!important;border-top:0!important;text-align:left!important;background:none!important;box-shadow:none!important}
+.scpm-exp-fila p{margin:0;max-width:72ch;padding:14px 16px;border-radius:12px;background:var(--sup-2);font-size:15px;line-height:1.55;color:var(--tj-color-text-body)}
+@media (max-width:767.98px){
+  .scpm-tabla-wrap{padding:4px 12px 6px}
+  .scpm-tabla,.scpm-tabla thead,.scpm-tabla tbody,.scpm-tabla tr,.scpm-tabla th,.scpm-tabla td{display:block}
+  .scpm-tabla tr{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6px}
+  .scpm-tabla .scpm-vacia{display:none}
+  .scpm-tabla thead th{padding:16px 6px 14px}
+  .scpm-plan-nombre{font-size:15px}
+  .scpm-plan-precio{font-size:24px;margin:4px 0 6px}
+  .scpm-plan-precio small{font-size:11px}
+  .scpm-plan-para{font-size:12px;line-height:1.35}
+  .scpm-tabla tbody th{grid-column:1/-1;width:auto;padding:12px 2px 4px;font-size:15px}
+  .scpm-tabla tbody td{border-top:0;padding:6px 4px 12px;font-size:14px;line-height:1.3}
+  .scpm-tabla tbody td::before{content:attr(data-plan);display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tj-color-text-body-2);margin-bottom:3px}
+  .scpm-tabla .scpm-dest{border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--naranja) 55%,transparent)!important}
+  .scpm-tabla thead th.scpm-dest{border-radius:12px;box-shadow:inset 0 0 0 1px var(--naranja),inset 0 3px 0 var(--naranja)!important}
+  .scpm-exp-fila td{grid-column:1/-1;padding:0 0 14px!important}
+}
+/* ---- qué no incluye / cómo se contrata */
+.scpm-dos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.scpm-bloque{border-radius:var(--radio);background:var(--sup-1);box-shadow:inset 0 0 0 1px var(--borde);padding:clamp(24px,4vw,40px)}
+.scpm-bloque .sc-sv-h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:22px}
+.scpm-lista{list-style:none;margin:0;padding:0}
+.scpm-lista li{position:relative;padding:10px 0 10px 34px;line-height:1.55;color:var(--tj-color-text-body);border-top:1px solid var(--borde)}
+.scpm-lista li:first-child{border-top:0}
+.scpm-lista li:before{position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.scpm-lista.si li:before{content:"✓";color:var(--naranja);background:color-mix(in srgb,var(--naranja) 15%,transparent)}
+.scpm-lista.no li:before{content:"×";color:var(--tj-color-text-body-2);background:var(--sup-2);font-size:15px}
+@media (max-width:991.98px){.scpm-dos{grid-template-columns:1fr}}
+/* ---- casos */
+.scpm-casos{grid-template-columns:repeat(2,1fr)!important}
+.scpm-casos .sc-sv-caso{aspect-ratio:16/10}
+.scpm-caso-graf{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:70px;background:radial-gradient(70% 80% at 30% 20%,color-mix(in srgb,var(--naranja) 22%,transparent),transparent),var(--sup-2)}
+.scpm-caso-graf img{width:110px;height:auto;margin-bottom:6px}
+.scpm-caso-graf b{display:inline-block;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--tj-color-heading-primary);box-shadow:inset 0 0 0 1px var(--borde);background:var(--sup-1)}
+.scpm-nota{margin:26px 0 0;color:var(--tj-color-text-body)}
+@media (max-width:767.98px){.scpm-casos{grid-template-columns:1fr!important}.scpm-casos .sc-sv-caso{aspect-ratio:4/3}}
+/* ---- preguntas: la pregunta es un h3 dentro del summary */
+.scpm .sc-sv-faq summary h3{font:inherit;color:inherit;margin:0;display:inline;letter-spacing:inherit}
+.scpm-caso-graf img{position:static!important;inset:auto!important;width:110px!important;height:auto!important;z-index:auto!important;transform:none!important;object-fit:contain}
+.scpm-casos .sc-sv-caso::before{background:linear-gradient(to bottom,transparent 22%,rgba(7,9,12,.82) 52%,#07090c 84%)}
+@media (max-width:767.98px){
+  .scpm-plan-precio{white-space:nowrap}
+  .scpm-plan-precio small:last-child{display:block;margin-top:2px}
+  .scpm-casos .sc-sv-caso{aspect-ratio:4/5!important}
+  .scpm-caso-graf{padding-bottom:150px}
+}

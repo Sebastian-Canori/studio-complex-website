@@ -1,26 +1,14 @@
-/* Signo de pregunta de los planes: se abre y se cierra con un toque (sin hover), con Esc o tocando afuera. */
+/* Signo de pregunta de la tabla de planes: cada toque abre o cierra la explicación de ese renglón (sin hover).
+   Las explicaciones ya están en el HTML (para buscadores); esto solo las muestra u oculta. */
 (function () {
   "use strict";
-  function cerrarTodos(excepto) {
-    document.querySelectorAll(".scpm-ayuda[aria-expanded='true']").forEach(function (b) {
-      if (b === excepto) return;
-      b.setAttribute("aria-expanded", "false");
-      var p = document.getElementById(b.getAttribute("aria-controls"));
-      if (p) p.hidden = true;
-    });
-  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".scpm-ayuda");
-    if (b) {
-      e.preventDefault();
-      var abierto = b.getAttribute("aria-expanded") === "true";
-      cerrarTodos(b);
-      b.setAttribute("aria-expanded", abierto ? "false" : "true");
-      var p = document.getElementById(b.getAttribute("aria-controls"));
-      if (p) p.hidden = abierto;
-      return;
-    }
-    if (!e.target.closest(".scpm-pop")) cerrarTodos(null);
+    if (!b) return;
+    e.preventDefault();
+    var abierto = b.getAttribute("aria-expanded") === "true";
+    var fila = document.getElementById(b.getAttribute("aria-controls"));
+    b.setAttribute("aria-expanded", abierto ? "false" : "true");
+    if (fila) fila.hidden = abierto;
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarTodos(null); });
 })();
