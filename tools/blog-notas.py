@@ -5,6 +5,83 @@
 
 NOTAS = [
 {
+"slug": "anuncios-con-clics-y-sin-ventas",
+"cat": "Publicidad",
+"serv": ("servicio-campanas-ads.html", "Campañas de Ads"),
+"titulo": "Anuncios con clics y sin ventas: por qué pasa y cómo corregirlo",
+"bajada": "Pagás clics baratos y no llegan ventas. Revisá el objetivo de la campaña, la página a la que llega la gente y qué medir antes de sumar más presupuesto.",
+"min": 4,
+"portada": "anuncios-con-clics-y-sin-ventas",
+"fecha": ("2026-12-28", "28 dic 2026"),
+"cuerpo": """
+<p>¿Tenés anuncios con clics y sin ventas? Imaginá una casa de repuestos de zona sur que paga el clic más barato de su rubro. El reporte se ve hermoso. A fin de mes, ningún pedido.</p>
+
+<p>Rara vez es mala suerte. Muchas veces la plataforma hizo bien lo que se le pidió, y lo que se le pidió fueron visitas.</p>
+
+<p>En esta nota vas a ver qué revisar, en qué orden, antes de poner más plata. Son tres cosas y ninguna pide más presupuesto.</p>
+
+<h2>El problema: pediste clics y te dieron clics</h2>
+
+<p>Las plataformas buscan el resultado que marcás al crear la campaña. Google lo explica así: la estrategia «Maximizar clics» ajusta las pujas para conseguir la mayor cantidad de clics posible con tu presupuesto, mientras que las estrategias de conversiones apuntan a las acciones que te importan (<a href="https://support.google.com/google-ads/answer/2472725?hl=es" target="_blank" rel="noopener">Ayuda de Google Ads</a>).</p>
+
+<p>La gente que hace clic fácil no siempre es la gente que compra. Por eso un clic barato, solo, no dice nada. Si diez clics de $100 no traen a nadie y uno de $600 termina en un pedido, el caro fue el que rindió.</p>
+
+<p>Pasa en Google, en Meta y también en los canales nuevos, como <a href="nota-chatgpt-anuncios-argentina.html">los anuncios de ChatGPT</a>.</p>
+
+<h2>Campaña que junta visitas o campaña que trae pedidos</h2>
+
+<p>La diferencia se ve en cinco puntos:</p>
+
+<div style="overflow-x:auto;margin:0 0 24px"><table style="width:100%;min-width:520px;border-collapse:collapse;font-size:17px;line-height:1.5;color:var(--tj-color-text-body)">
+<thead><tr><th scope="col" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top"></th><th scope="col" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Junta visitas</th><th scope="col" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Trae pedidos</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Objetivo</th><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Tráfico o clics</td><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Ventas o consultas</td></tr>
+<tr><th scope="row" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Página de llegada</th><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">La portada del sitio</td><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">La del producto o servicio anunciado</td></tr>
+<tr><th scope="row" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Paso siguiente</th><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Muchos botones</td><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Uno solo: comprar o escribir</td></tr>
+<tr><th scope="row" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Qué se mira</th><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Costo por clic</td><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Costo por consulta o por venta</td></tr>
+<tr><th scope="row" style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">A fin de mes</th><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Sabés cuánta gente entró</td><td style="padding:12px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top">Sabés qué anuncio vendió</td></tr>
+</tbody></table></div>
+
+<p>¿De qué lado está tu campaña hoy?</p>
+
+<h2>La solución: tres cosas antes de sumar presupuesto</h2>
+
+<ul>
+<li><strong>Cambiá el objetivo.</strong> Tiene que ser venta o consulta, no visitas. Para eso la medición debe funcionar: hacé una compra o una consulta de prueba y fijate que quede registrada. Acá está <a href="nota-antes-de-invertir-en-google-ads.html">la lista completa de lo que conviene medir</a>.</li>
+<li><strong>Arreglá la página a la que llega la gente.</strong> Esa persona no te conoce. Tiene que ver enseguida lo que prometía el anuncio, el precio o desde cuánto sale, y un solo paso claro. La velocidad también pesa: en un estudio de Deloitte encargado por Google, con 37 marcas de Europa y Estados Unidos, una mejora de 0,1 segundos en el celular subió 8,4 % las conversiones de las tiendas (<a href="https://web.dev/case-studies/milliseconds-make-millions" target="_blank" rel="noopener">Milliseconds Make Millions, 2020</a>). No es un dato argentino ni reciente, pero marca la dirección.</li>
+<li><strong>Revisá qué sale con tu nombre.</strong> Las herramientas que «mejoran» los anuncios solas pueden cambiarte el texto o la imagen. Mirá cuáles están activas y cómo se ve el anuncio publicado.</li>
+</ul>
+
+<p>Si preferís que lo haga alguien por vos, en nuestro servicio de <a href="servicio-campanas-ads.html">campañas de Google Ads y Meta Ads</a> primero dejamos medidas las consultas y las ventas, y recién después invertimos. Si la página es el problema, también la trabajamos desde <a href="servicio-desarrollo-web.html">desarrollo web</a>.</p>
+
+<h2>Un caso: mirar ventas, no clics</h2>
+
+<p>Llevamos las campañas de un comercio en un rubro donde Google limita casi todos los formatos. En lugar de festejar los clics, se controla que las ventas que marca Google coincidan con las de la tienda, y cada mes se suman búsquedas que no corresponden a la lista de exclusiones.</p>
+
+<p>En julio y agosto de 2026 la campaña trajo 63 ventas, a $18.222 cada una, por debajo del objetivo del cliente. Ese es el número que sirve para decidir. Podés ver <a href="caso-retail-rubro-restringido.html">el caso completo</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Un costo por clic bajo es malo?</strong></p>
+
+<p>No, por sí solo no es malo. El problema aparece cuando es lo único que mirás. Un clic barato que nunca termina en una consulta es plata perdida, y uno más caro que trae pedidos puede ser tu mejor inversión. Compará siempre el costo por consulta o por venta.</p>
+
+<p><strong>¿Qué objetivo elijo si vendo por WhatsApp?</strong></p>
+
+<p>Uno de mensajes o de consultas, no uno de tráfico. Además, conviene que quede registrado cada toque en el botón de WhatsApp y de qué anuncio vino. Así vas a saber qué anuncio trae conversaciones y cuál solo trae curiosos.</p>
+
+<p><strong>¿Necesito una página nueva para cada anuncio?</strong></p>
+
+<p>No para cada uno, pero sí una por oferta o por servicio. Si el anuncio habla de un producto, el clic tiene que llevar a ese producto y no a la portada. Con una página clara por oferta alcanza para la mayoría de las pymes.</p>
+
+<h2>¿Cuánto de tu presupuesto se va en visitas que nunca preguntan nada?</h2>
+
+<p>El anuncio trae a la persona. La web es la que cierra. <a href="agenda.html">Agendá una reunión de media hora</a>, sin cargo, y te decimos por dónde empezar.</p>
+
+<p><em>Sebastián Canori es cofundador de Studio Complex. Desarrolla webs, tiendas online y automatizaciones para pymes.</em></p>
+"""
+},
+{
 "slug": "como-vender-en-un-vivo",
 "cat": "Novedades",
 "serv": ("servicio-tiendas-online.html", "Tiendas online"),
