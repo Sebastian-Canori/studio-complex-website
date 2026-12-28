@@ -4,13 +4,24 @@
 <head><meta charset="utf-8">
   
   <meta http-equiv="x-ua-compatible" content="ie=edge">
-  <!-- PÁGINA INTERNA: no se indexa; sin canonical y fuera del menú, el pie y sitemap.xml hasta que se publique -->
-  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mantenimiento de tiendas WooCommerce desde USD 35 por mes: actualizaciones, copias, prueba de pagos y cambios en tu tienda. Compará los tres planes.">
+  <meta name="description"
+    content="Mantenimiento de tiendas WooCommerce desde USD 35 por mes: actualizaciones, copias, prueba de pagos y cambios en tu tienda. Compará los tres planes.">
 
   <!-- Site Title -->
+  <link rel="canonical" href="https://studiocomplex.com.ar/servicio-mantenimiento-woocommerce.html">
   <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Complex">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Mantenimiento WooCommerce en Argentina: planes y precios - Studio Complex">
+  <meta property="og:description" content="Mantenimiento de tiendas WooCommerce desde USD 35 por mes: actualizaciones, copias, prueba de pagos y cambios en tu tienda. Compará los tres planes.">
+  <meta property="og:url" content="https://studiocomplex.com.ar/servicio-mantenimiento-woocommerce.html">
+  <meta property="og:image" content="https://studiocomplex.com.ar/assets/images/og-studio-complex-v2.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mantenimiento WooCommerce en Argentina: planes y precios - Studio Complex">
+  <meta name="twitter:description" content="Mantenimiento de tiendas WooCommerce desde USD 35 por mes: actualizaciones, copias, prueba de pagos y cambios en tu tienda. Compará los tres planes.">
+  <meta name="twitter:image" content="https://studiocomplex.com.ar/assets/images/og-studio-complex-v2.png">
   <title>Mantenimiento WooCommerce en Argentina: planes y precios</title>
 
   <!-- Place favicon.ico in the root directory -->
@@ -35,7 +46,6 @@
   <link rel="stylesheet" href="assets/css/sc-caso.css?v=202610120819">
   <link rel="stylesheet" href="assets/css/sc-sv.css?v=202611231700">
   <!-- Datos estructurados: el servicio y sus preguntas frecuentes. -->
-<link rel="stylesheet" href="assets/css/sc-megamenu.css?v=202611181930">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -176,6 +186,34 @@
   ]
 }
   </script>
+<!-- Analytics: GA4 + Clarity (production host only). Solo cargan si la persona acepta en el aviso de cookies (sc-cookies.js). -->
+<script>
+  (function () {
+    if (!/(^|\.)studiocomplex\.com\.ar$/.test(location.hostname)) return;
+    var cargado = false;
+    window.scCargarAnalitica = function () {
+      if (cargado) return;
+      cargado = true;
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=G-4B82XMYNSR";
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", "G-4B82XMYNSR");
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "yrfrc3lgnm");
+    };
+    try {
+      if (window.localStorage.getItem("sc-consent") === "granted") window.scCargarAnalitica();
+    } catch (e) {}
+  })();
+</script>
+  <link rel="stylesheet" href="assets/css/sc-megamenu.css?v=202611181930">
   <link rel="stylesheet" href="assets/css/sc-planes-mant.css">
 </head>
 
@@ -199,6 +237,18 @@
     </button>
   </div>
   <!-- back to top end -->
+
+  <!-- start: Aviso de cookies -->
+  <!-- Va fuera de #smooth-content: ese contenedor tiene will-change: transform
+       y rompe cualquier position: fixed que quede adentro. -->
+  <div class="sc-cookies" id="sc-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos Google Analytics, Microsoft Clarity y el píxel de Meta para medir cómo se usa el sitio y los resultados de nuestros anuncios. Solo se activan si los aceptás. <a href="cookies.html">Cómo funciona</a></p>
+    <div class="sc-cookies-acciones">
+      <button type="button" class="sc-cookies-ok">Aceptar</button>
+      <button type="button" class="sc-cookies-no">Rechazar</button>
+    </div>
+  </div>
+  <!-- end: Aviso de cookies -->
 
 
 
