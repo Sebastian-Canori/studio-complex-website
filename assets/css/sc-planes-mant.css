@@ -30,9 +30,10 @@
 .scpm-tabla thead th.scpm-dest .scpm-plan-nombre{color:var(--naranja)}
 .scpm-tabla tbody tr:last-of-type td.scpm-dest,.scpm-tabla tbody tr.scpm-ultima td.scpm-dest{border-radius:0 0 16px 16px;box-shadow:inset 1px 0 0 var(--naranja),inset -1px 0 0 var(--naranja),inset 0 -1px 0 var(--naranja)}
 .scpm-tabla td.scpm-dest{color:var(--tj-color-heading-primary);font-weight:600}
-.scpm-fila{display:inline-flex;align-items:center;gap:4px}
-.scpm-ayuda{flex:0 0 auto;width:44px;height:44px;margin:-12px -8px -12px 0;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.scpm-ayuda span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--naranja);color:var(--naranja);font-size:13px;font-weight:700;line-height:19px;text-align:center;transition:background .15s,color .15s}
+.scpm-fila{display:inline-flex;align-items:center}
+/* 32px tap area around a 17px circle; the margins leave 5px between title and circle */
+.scpm-ayuda{flex:0 0 auto;width:32px;height:32px;margin:-6px -7.5px -6px -2.5px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scpm-ayuda span{box-sizing:border-box;width:17px;height:17px;border-radius:50%;border:1px solid color-mix(in srgb,var(--naranja) 55%,transparent);color:var(--naranja);font-size:11px;font-weight:600;line-height:15px;text-align:center;transition:background .15s,color .15s}
 .scpm-ayuda[aria-expanded="true"] span{background:var(--naranja);color:#07090c}
 .scpm-ayuda:focus-visible{outline:2px solid var(--cian);outline-offset:-4px;border-radius:50%}
 .scpm-tabla tr[hidden]{display:none!important}
