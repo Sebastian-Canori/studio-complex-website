@@ -46,7 +46,7 @@
   .scpm-tabla .scpm-vacia{display:none}
   .scpm-tabla thead th{padding:16px 6px 14px}
   .scpm-plan-nombre{font-size:15px}
-  .scpm-plan-precio{font-size:24px;margin:4px 0 6px}
+  .scpm-plan-precio{font-size:clamp(17px,5vw,24px);margin:4px 0 6px}
   .scpm-plan-precio small{font-size:11px}
   .scpm-plan-para{font-size:12px;line-height:1.35}
   .scpm-tabla tbody th{grid-column:1/-1;width:auto;padding:12px 2px 4px;font-size:15px}
