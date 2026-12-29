@@ -71,9 +71,11 @@
 .scpm-casos{grid-template-columns:repeat(3,1fr)!important}
 .scpm-casos .sc-sv-caso{aspect-ratio:1/1}
 .scpm-caso-vp img{object-position:78% 50%}
+@media (min-width:992px) and (max-width:1199.98px){.scpm-casos .sc-sv-caso{aspect-ratio:4/5}}
 @media (min-width:768px) and (max-width:991.98px){
   .scpm-casos{grid-template-columns:repeat(2,1fr)!important}
   .scpm-casos .scpm-caso-vp{grid-column:1/-1;aspect-ratio:2/1}
+  .scpm-casos .scpm-caso-graf img{width:76px!important}
 }
 .scpm-caso-graf{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:150px;background:radial-gradient(70% 80% at 30% 20%,color-mix(in srgb,var(--naranja) 22%,transparent),transparent),var(--sup-2)}
 .scpm-caso-graf img{width:110px;height:auto;margin-bottom:6px}
