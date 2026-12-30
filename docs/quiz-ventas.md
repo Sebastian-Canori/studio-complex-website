@@ -4,5 +4,5 @@
 - `api/quiz.php`: guarda en `~/chatbot/quiz.sqlite`, carga Solicitudes web del panel y avisa por Telegram y mail.
 - Usa la configuración que ya está en el servidor (`~/chatbot/config.php`, `assets/mail/panel-config.php`). No suma claves.
 - Publicar: subir solo esos dos archivos, que son nuevos. Requiere `assets/mail/sc-mail.php` y `privacidad.html`, ya en producción.
-- Después de subir: hacer un quiz de prueba y confirmar panel, CRM, Telegram y mail. El panel recibe el contacto sin email: confirmarlo ahí.
+- Después de subir: hacer un quiz de prueba y confirmar panel, CRM, Telegram y mail. El email es obligatorio porque el panel rechaza solicitudes sin email.
 - Link por pieza: `/quiz-ventas.html?utm_source=instagram&utm_medium=reel&utm_campaign=ORDEN`.

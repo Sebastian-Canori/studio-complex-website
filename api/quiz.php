@@ -2,7 +2,7 @@
 /**
  * Recibe el quiz de ventas (quiz-ventas.html).
  *   evento "inicio" | "fin" | "whatsapp": contador anónimo por día, sin cookies ni IP guardada.
- *   evento "contacto": nombre, WhatsApp y respuestas. Se guarda en ~/chatbot/quiz.sqlite, entra a
+ *   evento "contacto": nombre, WhatsApp, email (el panel lo exige) y respuestas. Se guarda en ~/chatbot/quiz.sqlite, entra a
  *   Solicitudes web del panel (que crea el lead en el CRM) y avisa por Telegram y por mail.
  * Usa la configuración que ya existe en el servidor: ~/chatbot/config.php y assets/mail/panel-config.php.
  */
@@ -63,7 +63,7 @@ try {
     $db = new PDO('sqlite:' . $dir . '/quiz.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA busy_timeout = 3000');
     $db->exec('CREATE TABLE IF NOT EXISTS eventos (dia TEXT, evento TEXT, campania TEXT, n INTEGER, PRIMARY KEY (dia, evento, campania))');
-    $db->exec('CREATE TABLE IF NOT EXISTS contactos (id TEXT PRIMARY KEY, creado TEXT, nombre TEXT, whatsapp TEXT, temperatura TEXT, problema TEXT, respuestas TEXT, utm TEXT, en_panel INTEGER DEFAULT 0)');
+    $db->exec('CREATE TABLE IF NOT EXISTS contactos (id TEXT PRIMARY KEY, creado TEXT, nombre TEXT, whatsapp TEXT, email TEXT, temperatura TEXT, problema TEXT, respuestas TEXT, utm TEXT, en_panel INTEGER DEFAULT 0)');
 } catch (Throwable $e) {
     error_log('api/quiz.php: sin base (' . $e->getMessage() . ')');
     $db = null;
@@ -91,8 +91,9 @@ if (quiz_limpio($in['web'] ?? '', 100) !== '' || (int) ($in['t'] ?? 0) < 4000) q
 $id = preg_match('/^[a-f0-9]{24}$/', (string) ($in['id'] ?? '')) ? $in['id'] : '';
 $nombre = quiz_limpio($in['nombre'] ?? '', 80);
 $whatsapp = quiz_limpio($in['whatsapp'] ?? '', 30);
+$email = filter_var(quiz_limpio($in['email'] ?? '', 120), FILTER_VALIDATE_EMAIL) ?: '';
 $digitos = strlen((string) preg_replace('/\D/', '', $whatsapp));
-if ($id === '' || mb_strlen($nombre) < 2 || $digitos < 8 || $digitos > 15 || ($in['acepto'] ?? false) !== true) {
+if ($id === '' || $email === '' || mb_strlen($nombre) < 2 || $digitos < 8 || $digitos > 15 || ($in['acepto'] ?? false) !== true) {
     quiz_responder(422, ['ok' => false]);
 }
 $temp = in_array($in['temperatura'] ?? '', ['caliente', 'tibio', 'frio'], true) ? $in['temperatura'] : 'tibio';
@@ -107,8 +108,8 @@ $rubro = quiz_limpio($in['respuestas'][0][1] ?? '', 60);
 $guardado = false;
 if ($db) {
     try {
-        $st = $db->prepare('INSERT OR IGNORE INTO contactos (id, creado, nombre, whatsapp, temperatura, problema, respuestas, utm) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-        $st->execute([$id, date('c'), $nombre, $whatsapp, $temp, $problema, $detalle, json_encode($utm, JSON_UNESCAPED_UNICODE)]);
+        $st = $db->prepare('INSERT OR IGNORE INTO contactos (id, creado, nombre, whatsapp, email, temperatura, problema, respuestas, utm) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $st->execute([$id, date('c'), $nombre, $whatsapp, $email, $temp, $problema, $detalle, json_encode($utm, JSON_UNESCAPED_UNICODE)]);
         if ($st->rowCount() === 0) quiz_responder(200, ['ok' => true]); // reenvío del mismo quiz: ya se avisó
         $guardado = true;
         quiz_contar($db, 'contacto', $campania);
@@ -135,7 +136,7 @@ if ($url === '' && is_array($pcfg)) $url = (string) preg_replace('#/ndg/v1/inter
 $secreto = is_array($pcfg) ? trim((string) ($pcfg['secret'] ?? '')) : '';
 $enPanel = false;
 if ($secreto !== '' && str_contains($url, '/ndg/v1/solicitudes')) {
-    $body = json_encode(['nombre' => $nombre, 'email' => '', 'telefono' => $whatsapp, 'plan' => 'contacto',
+    $body = json_encode(['nombre' => $nombre, 'email' => $email, 'telefono' => $whatsapp, 'plan' => 'contacto',
         'plan_nombre' => 'Quiz de ventas', 'motivo' => mb_substr("Quiz ($temp): $problema. Rubro: $rubro", 0, 200),
         'pagina' => '/quiz-ventas.html', 'origen' => (object) $utm], JSON_UNESCAPED_UNICODE);
     [$code, $res] = quiz_post($url, $body, ['Content-Type: application/json', 'X-Ndg-Firma: ' . hash_hmac('sha256', $body, $secreto)]);
@@ -149,7 +150,7 @@ if ($db) {
     $n = $db->query("SELECT evento, SUM(n) FROM eventos WHERE dia = '" . date('Y-m-d') . "' GROUP BY evento")->fetchAll(PDO::FETCH_KEY_PAIR);
     $hoy = 'Hoy: ' . (int) ($n['inicio'] ?? 0) . ' empezaron, ' . (int) ($n['fin'] ?? 0) . ' terminaron, ' . (int) ($n['contacto'] ?? 0) . ' dejaron su contacto.';
 }
-$msg = 'Quiz de ventas: contacto ' . ($temp === 'frio' ? 'frío' : $temp) . "\n$nombre · $whatsapp\nProblema: $problema\n\n$detalle\n\n"
+$msg = 'Quiz de ventas: contacto ' . ($temp === 'frio' ? 'frío' : $temp) . "\n$nombre · $whatsapp · $email\nProblema: $problema\n\n$detalle\n\n"
     . 'Origen: ' . ($utm ? implode(' / ', $utm) : 'directo') . "\nPanel: " . ($enPanel ? 'cargado en Solicitudes web' : 'NO se cargó, cargarlo a mano') . "\n$hoy";
 
 $avisado = false;
@@ -159,7 +160,7 @@ if (!empty($cfg['telegram_bot_token']) && !empty($cfg['telegram_chat_id'])) {
 }
 try {
     require_once dirname(__DIR__) . '/assets/mail/sc-mail.php';
-    sc_enviar_mail($cfg['notify_email'] ?? 'hola@studiocomplex.com.ar', "Quiz de ventas ($temp) - $nombre", $msg);
+    sc_enviar_mail($cfg['notify_email'] ?? 'hola@studiocomplex.com.ar', "Quiz de ventas ($temp) - $nombre", $msg, ['reply_to' => $email, 'reply_name' => $nombre]);
     $avisado = true;
 } catch (Throwable $e) {
     error_log('api/quiz.php: no salió el mail (' . $e->getMessage() . ')');

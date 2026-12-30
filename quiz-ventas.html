@@ -33,7 +33,7 @@ ol{list-style:none;padding:0;margin:0 0 30px;counter-reset:n}ol li{counter-incre
 ol li::before{content:counter(n);position:absolute;left:0;top:18px;width:36px;height:36px;border-radius:50%;border:2px solid #f2801e;display:grid;place-items:center;font-weight:700}
 ol p{margin:0}.in{background:#121821;border-radius:14px;padding:22px;margin-top:34px}.in blockquote{margin:12px 0 0;padding:14px 16px;background:#0d3b2e;border-radius:12px 12px 12px 2px}
 .in p{margin-bottom:8px}footer{color:#98a3b0;font-size:13px}
-label{display:block;font-weight:600;margin:0 0 18px}label input[type=text],label input[type=tel]{display:block;width:100%;margin-top:6px;min-height:50px;font:16px Montserrat,system-ui,sans-serif;color:#f6f7f7;background:#121821;border:1px solid #4a5868;border-radius:10px;padding:10px 14px}
+label{display:block;font-weight:600;margin:0 0 18px}label input[type=text],label input[type=email],label input[type=tel]{display:block;width:100%;margin-top:6px;min-height:50px;font:16px Montserrat,system-ui,sans-serif;color:#f6f7f7;background:#121821;border:1px solid #4a5868;border-radius:10px;padding:10px 14px}
 label.c{display:flex;gap:12px;font-weight:500;align-items:flex-start}label.c input{width:24px;height:24px;flex:none;accent-color:#f2801e}input:focus-visible,a:focus-visible{outline:3px solid #f2801e;outline-offset:2px}
 a{color:#ffb473}a.p{display:inline-block;background:#f2801e;color:#07090c;font-weight:600;text-decoration:none;border-radius:10px;padding:14px 20px}.e{color:#ffb4a8;font-weight:600;min-height:1.5em}.trap{position:absolute;left:-9999px}
 </style></head><body><div id="app">
@@ -73,6 +73,7 @@ function show(focus=true){
  else if(i===8)M.innerHTML=`<h2 tabindex="-1">Tu plan está listo. ¿A quién se lo mostramos?</h2><form id="f" novalidate>
  <label>Nombre<input type="text" id="nombre" autocomplete="name" maxlength="80"></label>
  <label>WhatsApp, con código de área<input type="tel" id="whatsapp" autocomplete="tel" maxlength="30" placeholder="11 5555 5555"></label>
+ <label>Email<input type="email" id="email" autocomplete="email" maxlength="120"></label>
  <div class="trap" aria-hidden="true"><input id="web" tabindex="-1" autocomplete="off"></div>
  <label class="c"><input type="checkbox" id="ok"><span>Acepto que Studio Complex me escriba por WhatsApp sobre este plan, según la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
  <p class="e" id="err" role="alert"></p><div class="r"><button class="p">Ver mi plan</button><button type="button" class="t" data-go="7">Volver</button></div></form>`;
@@ -90,10 +91,10 @@ M.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a&&i===8)ping("fin");show()});
 M.addEventListener("click",e=>{if(e.target.id==="wa")ping("whatsapp")});
 M.addEventListener("submit",e=>{e.preventDefault();const n=$("nombre").value.trim(),w=$("whatsapp").value.trim(),d=w.replace(/\D/g,"").length;
- const m=n.length<2?["Escribí tu nombre.","nombre"]:d<8||d>15?["Revisá el WhatsApp, con código de área.","whatsapp"]:!$("ok").checked?["Necesitamos tu permiso para escribirte.","ok"]:0;
+ const m=n.length<2?["Escribí tu nombre.","nombre"]:d<8||d>15?["Revisá el WhatsApp, con código de área.","whatsapp"]:!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($("email").value.trim())?["Revisá el email.","email"]:!$("ok").checked?["Necesitamos tu permiso para escribirte.","ok"]:0;
  if(m){$("err").textContent=m[0];$(m[1]).focus();return}
  who=n;failed=false;id=id||Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join("");
- post({evento:"contacto",id,nombre:n,whatsapp:w,acepto:true,web:$("web").value,t:Date.now()-t0,temperatura:lead(),problema:P[rank()[0]].t,respuestas:Q.map((q,j)=>[q[0],q[1][a[j]]])}).catch(()=>{failed=true;if(i===9)show(false)});
+ post({evento:"contacto",id,nombre:n,whatsapp:w,email:$("email").value.trim(),acepto:true,web:$("web").value,t:Date.now()-t0,temperatura:lead(),problema:P[rank()[0]].t,respuestas:Q.map((q,j)=>[q[0],q[1][a[j]]])}).catch(()=>{failed=true;if(i===9)show(false)});
  i=9;show()});
 show(false);
 }</script></body></html>
