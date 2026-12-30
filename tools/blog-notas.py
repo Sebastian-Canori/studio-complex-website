@@ -5,6 +5,94 @@
 
 NOTAS = [
 {
+"slug": "como-organizar-los-pedidos-por-whatsapp-sin-perder-ventas",
+"cat": "Ventas",
+"serv": ("servicio-tiendas-online.html", "Tiendas online"),
+"titulo": "Cómo organizar los pedidos por WhatsApp sin perder ventas",
+"bajada": "Pedidos mezclados con consultas, audios y comprobantes: así se escapan ventas sin que te enteres. Un orden que podés aplicar hoy y cómo saber cuándo te conviene una tienda online.",
+"min": 5,
+"portada": "como-organizar-los-pedidos-por-whatsapp-sin-perder-ventas",
+"fecha": ("2026-12-31", "31 dic 2026"),
+"cuerpo": """
+<p><strong>En corto:</strong> para organizar los pedidos por WhatsApp necesitás tres cosas: un solo lugar donde anotarlos, un estado para cada uno y un mensaje fijo que confirme qué se pidió y cuánto sale. Cuando ni así alcanza, lo que conviene es que el cliente arme el pedido solo, en una tienda online.</p>
+
+<p>Son las siete de la tarde. Tenés cuarenta chats abiertos, dos audios sin escuchar y un comprobante que no sabés de quién es. Al otro día alguien te escribe: "¿Y mi pedido?". Lo buscás y ahí estaba, tapado por otras conversaciones.</p>
+
+<p>No es desorden tuyo. WhatsApp está hecho para conversar, no para llevar pedidos: el chat que entra último queda arriba y tapa al que todavía no resolviste.</p>
+
+<p>En esta nota vas a ver dónde se pierden esas ventas, cómo ordenarlas con lo que ya tenés y en qué momento te conviene dar otro paso.</p>
+
+<h2>Por qué se pierden pedidos por WhatsApp</h2>
+
+<p>Que tus clientes te escriban por ahí es lógico. El 93,5% de los internautas argentinos de 16 años o más usó WhatsApp en el último mes, según <a href="https://datareportal.com/reports/digital-2027-argentina" target="_blank" rel="noopener">DataReportal, «Digital 2027: Argentina» (noviembre de 2026, con datos de GWI)</a>. Es el canal que ya usan todos los días, y no tiene sentido pelearse con eso.</p>
+
+<p>El problema aparece después del "hola". En el mismo chat conviven la consulta, el pedido, la dirección, el pago y el reclamo. Si atienden dos personas, cada una cree que respondió la otra. Y si el precio cambió, el cliente se guía por el que le pasaste hace un mes.</p>
+
+<p>Cada una de esas fallas parece chica. Pero el cliente que tuvo que preguntar tres veces por su pedido puede no volver a comprarte, y casi nunca te avisa por qué.</p>
+
+<blockquote>Si para saber qué tenés que entregar mañana hay que leer chats, todavía no tenés un sistema de pedidos.</blockquote>
+
+<h2>Pedidos en el chat o pedidos ordenados: qué cambia</h2>
+
+<ul>
+<li><strong>Tomar el pedido.</strong> Hoy: mensajes sueltos y audios. Resuelto: producto, cantidad y total en un solo mensaje.</li>
+<li><strong>Saber qué falta entregar.</strong> Hoy: buscar chat por chat. Resuelto: una lista con el estado de cada pedido.</li>
+<li><strong>Cobrar.</strong> Hoy: comprobantes sin nombre. Resuelto: cada pago asociado a su pedido.</li>
+<li><strong>Pasar precios.</strong> Hoy: responder lo mismo veinte veces. Resuelto: precios a la vista y siempre iguales.</li>
+<li><strong>Tomarte un día.</strong> Hoy: nadie sabe qué quedó pendiente. Resuelto: cualquiera abre la lista y sigue.</li>
+</ul>
+
+<p>La diferencia no está en trabajar más, sino en que la información deje de vivir en tu cabeza. ¿Cuántas de estas cinco te pasan hoy?</p>
+
+<h2>Cómo organizar los pedidos de WhatsApp paso a paso</h2>
+
+<p>Podés empezar hoy, sin gastar nada:</p>
+
+<ul>
+<li><strong>Anotá todo en un solo lugar.</strong> Una planilla compartida alcanza: número de pedido, cliente, productos, total, pago y entrega. Si no está ahí, no existe.</li>
+<li><strong>Usá etiquetas por estado.</strong> En WhatsApp Business podés marcar cada chat como nuevo, pagado o entregado. Con pocas etiquetas es más fácil que todos las usen.</li>
+<li><strong>Confirmá siempre con el mismo mensaje.</strong> Guardá una respuesta rápida con productos, total, forma de pago y fecha de entrega. El cliente la aprueba y se terminan los malentendidos.</li>
+<li><strong>Poné un responsable y un horario de cierre.</strong> Una persona revisa la lista al final del día y no deja pedidos sin estado.</li>
+</ul>
+
+<p>Este orden funciona mientras el volumen es manejable. Cuando pasás más tiempo copiando pedidos que vendiendo, conviene que la carga la haga el cliente. En una <a href="https://studiocomplex.com.ar/servicio-tiendas-online.html" target="_blank" rel="noopener">tienda online a medida</a> elige el producto, ve el precio y el envío, y paga. El pedido te llega completo, y WhatsApp queda para lo que mejor hace: responder dudas.</p>
+
+<p>Si todavía estás evaluando el paso, te puede servir leer <a href="https://studiocomplex.com.ar/nota-cuanto-cuesta-una-tienda-online.html" target="_blank" rel="noopener">cuánto cuesta una tienda online y qué mueve el precio</a>.</p>
+
+<h2>Un caso real: dos formas de comprar, dos tiendas</h2>
+
+<p>Una marca de ropa que fabrica y vende tenía un sitio desordenado y dos tipos de cliente: el que compra por unidades y el que compra por mayor para revender. Cada uno con cantidades mínimas, precios y promociones distintas.</p>
+
+<p>Ordenamos el catálogo y armamos dos tiendas separadas, cada una con su stock y sus reglas de compra a la vista: pedido mínimo, unidades o curva completa. Las dudas más comunes se responden en el propio sitio, sin tener que escribir. Podés ver <a href="https://studiocomplex.com.ar/caso-woocommerce-minorista-mayorista.html" target="_blank" rel="noopener">el caso de la tienda minorista y mayorista</a> completo.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Puedo organizar los pedidos de WhatsApp sin pagar un sistema?</strong></p>
+
+<p>Sí. Con WhatsApp Business, etiquetas por estado y una planilla compartida podés ordenar un volumen chico. Lo importante es que todos los pedidos pasen por el mismo lugar y que una persona sea responsable de revisar la lista todos los días.</p>
+
+<p><strong>¿Tengo que dejar WhatsApp si armo una tienda online?</strong></p>
+
+<p>No. La tienda toma el pedido y el pago, y WhatsApp sigue para las dudas y el trato personal. En la tienda se puede dejar un botón para que escriba quien prefiere preguntar antes de comprar, sin que tengas que cargar cada venta a mano.</p>
+
+<p><strong>¿Cuándo conviene pasar de WhatsApp a una tienda online?</strong></p>
+
+<p>Cuando repetís precios todo el día, se te mezclan pedidos o dependés de una sola persona para saber qué falta entregar. Si vendés pocos productos y siempre a los mismos clientes, una planilla bien llevada puede alcanzar por un tiempo.</p>
+
+<h2>Cómo te ayudamos</h2>
+
+<p>Miramos con vos cómo entran hoy tus pedidos y te decimos si alcanza con ordenarlos o si te conviene una tienda. Antes de empezar tenés el alcance, el plazo y el precio por escrito. <a href="https://studiocomplex.com.ar/servicio-tiendas-online.html" target="_blank" rel="noopener">Conocé cómo armamos tu tienda online</a> y dejá de buscar pedidos entre los chats.</p>
+
+<p>Por Sebastián Canori, socio fundador de Studio Complex. Trabaja con dueños de pymes en sitios web, tiendas online y ventas digitales.</p>
+
+<h2>Fuentes</h2>
+
+<ul>
+<li><a href="https://datareportal.com/reports/digital-2027-argentina" target="_blank" rel="noopener">DataReportal, «Digital 2027: Argentina»</a></li>
+</ul>
+"""
+},
+{
 "slug": "como-vender-en-un-vivo",
 "cat": "Novedades",
 "serv": ("servicio-tiendas-online.html", "Tiendas online"),
