@@ -5,6 +5,96 @@
 
 NOTAS = [
 {
+"slug": "por-que-abandonan-el-carrito-en-tu-tienda-y-como-evitarlo",
+"cat": "Tiendas online",
+"serv": ("servicio-tiendas-online.html", "Tiendas online"),
+"titulo": "Por qué abandonan el carrito en tu tienda y cómo evitarlo",
+"bajada": "Eligen el producto, lo suman al carrito y se van sin pagar. Los motivos que más se repiten, cómo encontrar el tuyo con una compra de prueba y qué corregir primero.",
+"min": 5,
+"portada": "por-que-abandonan-el-carrito-en-tu-tienda-y-como-evitarlo",
+"fecha": ("2027-01-05", "5 ene 2027"),
+"cuerpo": """
+<p><strong>En corto:</strong> para entender por qué abandonan el carrito, mirá lo que pasa después del botón "Comprar". Muchas ventas se caen ahí: el envío aparece al final, la tienda obliga a crear una cuenta o pagar lleva demasiados pasos. Casi todo eso se puede corregir.</p>
+
+<p>Abrís el panel de tu tienda y ves lo de siempre: alguien eligió un producto, lo sumó al carrito y desapareció. No escribió, no preguntó, no compró. Y vos ya habías hecho lo más difícil, que es que entrara y le gustara algo.</p>
+
+<p>Lo primero que se piensa es que el precio está caro. A veces es eso. Pero muchas otras el cliente ya había aceptado el precio y se encontró con algo que no esperaba.</p>
+
+<p>En esta nota vas a ver los motivos más frecuentes, cómo detectar cuál te pasa a vos y qué conviene arreglar primero.</p>
+
+<h2>Por qué abandonan el carrito justo antes de pagar</h2>
+
+<p>Que haya carritos sin terminar es normal. El promedio documentado es del 70,22%, según <a href="https://baymard.com/blog/cart-abandonment-rate" target="_blank" rel="noopener">Baymard Institute, que reúne 50 estudios (actualizado en octubre de 2026)</a>. Una parte no la vas a recuperar: es gente que estaba mirando, comparando o guardando algo para después.</p>
+
+<p>La parte que importa es la otra. Baymard les preguntó los motivos a compradores online de Estados Unidos. Sin contar a los que solo miraban, el 40% señaló los costos extra, como envío e impuestos. El 18% se fue porque le pedían crear una cuenta y el 17%, porque pagar era largo o complicado.</p>
+
+<p>Son datos de otro mercado, así que tomalos como una pista y no como el número de tu tienda. Pero bajalo a tu negocio: si el cliente ve un precio en el producto y otro más alto al final, siente que le cambiaron el trato.</p>
+
+<blockquote>El cliente no siempre se va por el precio. Muchas veces se va por la sorpresa.</blockquote>
+
+<h2>Carrito abandonado: qué le pasa al cliente y cómo se resuelve</h2>
+
+<ul>
+<li><strong>Costo de envío.</strong> Hoy: aparece en el último paso. Resuelto: se calcula con el código postal, antes de pagar.</li>
+<li><strong>Registro.</strong> Hoy: hay que crear una cuenta para comprar. Resuelto: se compra como invitado.</li>
+<li><strong>Formulario.</strong> Hoy: pide datos que nadie usa. Resuelto: solo lo necesario para cobrar y entregar.</li>
+<li><strong>Medios de pago.</strong> Hoy: las cuotas se descubren al final. Resuelto: están a la vista en cada producto.</li>
+<li><strong>Confianza.</strong> Hoy: no se sabe quién vende ni cómo cambiar. Resuelto: contacto, plazos y cambios bien visibles.</li>
+</ul>
+
+<p>Ninguno de estos puntos exige bajar el precio. Lo que piden es contestar antes las dudas que aparecen justo cuando el cliente saca la tarjeta. ¿Cuántas de las cinco pasan hoy en tu tienda?</p>
+
+<h2>Cómo evitar que abandonen el carrito de compras</h2>
+
+<p>Empezá por lo que podés revisar hoy mismo:</p>
+
+<ul>
+<li><strong>Comprá en tu propia tienda.</strong> Hacelo desde el celular, con datos y sin usar tu cuenta. Anotá cada momento en el que dudás, esperás o te piden algo de más.</li>
+<li><strong>Mostrá el costo total lo antes posible.</strong> Poné el cálculo de envío en el producto o en el carrito. Si ofrecés envío gratis desde cierto monto, que se lea antes de pagar.</li>
+<li><strong>Sacá pasos.</strong> Permití comprar sin registrarse y borrá los campos que no usás. Si nunca llamás por teléfono, no lo pidas como obligatorio.</li>
+<li><strong>Mandá un recordatorio.</strong> Un mail con los productos que quedaron en el carrito le facilita volver al que se distrajo. Hacelo después de corregir lo anterior, para no traerlo de nuevo al mismo problema.</li>
+</ul>
+
+<p>Cambiá una cosa por vez y compará las ventas de las semanas siguientes. Así sabés qué funcionó.</p>
+
+<p>Algunos ajustes se hacen desde la configuración. Otros dependen de cómo está armada la tienda. Cuando diseñamos una <a href="https://studiocomplex.com.ar/servicio-tiendas-online.html" target="_blank" rel="noopener">tienda online a medida</a>, dejamos pagos y envíos configurados, sumamos el recordatorio de carrito y hacemos compras reales de prueba antes de lanzar.</p>
+
+<p>Si además se te enfrían los que piden precio por mensaje, mirá <a href="https://studiocomplex.com.ar/nota-ventas-que-se-pierden-despues-del-presupuesto.html" target="_blank" rel="noopener">cómo se pierden ventas después del presupuesto</a>.</p>
+
+<h2>Un caso real: el envío resuelto en el carrito</h2>
+
+<p>Una tienda de productos para el cabello llegó a nosotros con una necesidad concreta: gestionar bien los envíos. La solución que tenía no se lo resolvía y el sitio estaba hecho con código obsoleto, difícil de ampliar.</p>
+
+<p>Pasamos la tienda a WooCommerce y la integramos con Correo Argentino. Hoy calcula el costo del envío en el carrito según el destino, y los pedidos se exportan sin pasarlos a mano. Todavía no publicamos cifras de este proyecto, así que no te vamos a contar un porcentaje. Podés ver <a href="https://studiocomplex.com.ar/caso-la-magia-de-tu-cabello.html" target="_blank" rel="noopener">el caso de la tienda con envíos integrados</a> completo.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<p><strong>¿Es normal que abandonen el carrito en mi tienda online?</strong></p>
+
+<p>Sí. El promedio que documenta Baymard ronda el 70%, y una parte es gente que solo estaba mirando. Más que compararte con ese número, seguí el tuyo mes a mes y fijate si baja cuando corregís algo.</p>
+
+<p><strong>¿Tengo que ofrecer envío gratis para vender más?</strong></p>
+
+<p>No necesariamente. Lo que más molesta es enterarse tarde del costo. Si no podés absorberlo, mostralo desde el principio, sumá el retiro en el local si tenés uno o definí un monto mínimo que te cierre con tus márgenes.</p>
+
+<p><strong>¿Sirve mandar un mail a los que dejaron el carrito?</strong></p>
+
+<p>Sí, para quien se distrajo o quiso pensarlo. No arregla el motivo por el que se fueron los demás. Primero revisá el envío, el registro y los pasos del pago, y recién después activá el recordatorio.</p>
+
+<h2>Cómo te ayudamos</h2>
+
+<p>Recorremos tu tienda como si fuéramos un cliente y te decimos dónde se corta la compra y qué conviene tocar primero. Si alcanza con ajustes, te lo decimos. Si hay que rehacerla, tenés el alcance, el plazo y el precio por escrito antes de empezar. <a href="https://studiocomplex.com.ar/servicio-tiendas-online.html" target="_blank" rel="noopener">Conocé cómo armamos tu tienda online</a> para que comprar sea fácil hasta el último paso.</p>
+
+<p>Por Sebastián Canori, socio fundador de Studio Complex. Trabaja con dueños de pymes en sitios web, tiendas online y ventas digitales.</p>
+
+<h2>Fuentes</h2>
+
+<ul>
+<li><a href="https://baymard.com/blog/cart-abandonment-rate" target="_blank" rel="noopener">Baymard Institute, estadísticas y motivos de abandono de carrito (octubre de 2026)</a></li>
+</ul>
+"""
+},
+{
 "slug": "como-vender-en-un-vivo",
 "cat": "Novedades",
 "serv": ("servicio-tiendas-online.html", "Tiendas online"),
