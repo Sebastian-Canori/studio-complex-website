@@ -13,7 +13,8 @@ Con --solo no se toca .publicado y, tras subir, se compara el SHA-256 de cada
 archivo contra lo que sirve https://studiocomplex.com.ar.
 
 La última publicación se anota en .publicado (fuera de git). La clave vive
-en el Llavero de macOS (servicio "ftp-studiocomplex"), nunca en archivos.
+en el Llavero de macOS, nunca en archivos: se usa la primera de CUENTAS que
+esté guardada.
 El servidor exige TLS 1.2: con 1.3 los archivos de +14 KB fallan con 451.
 Si tocaste CSS o JS, corré antes tools/version-assets.py y commiteá: se
 sube lo que está en git, para que el repo y el servidor sean lo mismo.
@@ -27,8 +28,11 @@ import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = "cumulonimbus.turbonube.com"
-USUARIO = "ftproot@studiocomplex.com.ar"
-SERVICIO = "ftp-studiocomplex"
+# servicio del Llavero, usuario, carpeta del sitio vista desde esa cuenta
+CUENTAS = [
+    ("ftp-studiocomplex-web", "web-mac@studiocomplex.com.ar", ""),           # limitada a public_html
+    ("ftp-studiocomplex", "ftproot@studiocomplex.com.ar", "public_html/"),
+]
 EXTRA = [".htaccess", "robots.txt", "sitemap.xml"]
 EXCLUIR = ("tools/", "assets/sass/", "assets/mail/", ".git", "README")
 MARCA = os.path.join(RAIZ, ".publicado")
@@ -56,6 +60,16 @@ def remoto(f):
         return None
 
 
+def cuenta():
+    """(usuario, clave, carpeta) de la primera cuenta guardada en el Llavero."""
+    for servicio, usuario, carpeta in CUENTAS:
+        clave = subprocess.run(["security", "find-generic-password", "-s", servicio, "-a", usuario, "-w"],
+                               capture_output=True, text=True).stdout.strip()
+        if clave:
+            return usuario, clave, carpeta
+    sys.exit("No encontré la clave en el Llavero (servicios %s)." % ", ".join(c[0] for c in CUENTAS))
+
+
 def main():
     if git("status", "--porcelain").strip():
         sys.exit("Hay cambios sin commitear. Commiteá antes de publicar (se sube lo que está en git).")
@@ -81,20 +95,17 @@ def main():
         print("\n".join("  " + f for f in archivos))
         return
 
-    clave = subprocess.run(["security", "find-generic-password", "-s", SERVICIO, "-a", USUARIO, "-w"],
-                           capture_output=True, text=True).stdout.strip()
-    if not clave:
-        sys.exit("No encontré la clave en el Llavero (servicio %s)." % SERVICIO)
+    usuario, clave, carpeta = cuenta()
     netrc = tempfile.NamedTemporaryFile("w", delete=False)
     os.chmod(netrc.name, 0o600)
-    netrc.write("machine %s login %s password %s\n" % (HOST, USUARIO, clave))
+    netrc.write("machine %s login %s password %s\n" % (HOST, usuario, clave))
     netrc.close()
     errores = []
     try:
         for i in range(0, len(archivos), TANDA):
             cmd = ["curl", "-sS", "--ssl-reqd", "--tls-max", "1.2", "--ftp-create-dirs", "--netrc-file", netrc.name]
             for f in archivos[i:i + TANDA]:
-                cmd += ["-T", os.path.join(RAIZ, f), "ftp://%s/public_html/%s" % (HOST, f)]
+                cmd += ["-T", os.path.join(RAIZ, f), "ftp://%s/%s%s" % (HOST, carpeta, f)]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode != 0:
                 errores.append(r.stderr.strip()[:200])
